@@ -40,9 +40,9 @@ Imágenes de proyecto: convertir a `.webp` con nombre `<slot>_<n>.webp` (slot = 
 
 ## Pendientes
 
-2. Falta imagen de `07_ventilacion_plantas`.
-3. Revisar imágenes de terceros que vienen del A4 (fuente INVAP, torres de enfriamiento, corte CANDU) y textos de relleno copiados en páginas de detalle.
-5. Visor 3D interactivo del tanque (three.js, glTF + colores por vértice, slider de tiempo, campos p / von Mises) como sección; datos en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion/case`.
+1. Falta imagen de `07_ventilacion_plantas`.
+2. Revisar imágenes de terceros que vienen del A4 (fuente INVAP, torres de enfriamiento, corte CANDU) y textos de relleno copiados en páginas de detalle.
+3. Visor 3D interactivo del tanque (three.js, glTF + colores por vértice, slider de tiempo, campos p / von Mises) como sección; datos en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion/case`.
 
 ## Reglas de contenido
 
