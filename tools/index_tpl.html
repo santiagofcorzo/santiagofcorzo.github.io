@@ -80,6 +80,11 @@
 @@PC@@
       </ol>
     </details>
+    <h3 class="ph3">Ponencias <small>@@NP@@</small></h3>
+    <p class="psub">Diapositivas de presentaciones en congresos. Tocá una para verla.</p>
+    <ul class="pons">
+@@PON@@
+    </ul>
   </div>
 </section>
 
@@ -102,6 +107,10 @@
 
 <footer class="foot"><div class="wrap">Dr. Santiago F. Corzo · CONICET · CIMEC · UNL · Santa Fe, Argentina · 2026</div></footer>
 
+<dialog class="pv-dlg" aria-label="Diapositivas">
+  <div class="pv-bar"><span class="pv-n"></span><a class="pv-pdf" target="_blank" rel="noopener">Descargar PDF ↓</a><button type="button" class="pv-x" aria-label="Cerrar">×</button></div>
+  <div class="pv-stage"><button type="button" class="pv-prev" aria-label="Anterior">‹</button><img alt=""><button type="button" class="pv-next" aria-label="Siguiente" autofocus>›</button></div>
+</dialog>
 <dialog class="lb" aria-label="Imagen ampliada"><img alt=""><video controls playsinline hidden></video><button type="button" class="lb-x" aria-label="Cerrar">×</button></dialog>
 
 <script>
@@ -188,6 +197,37 @@ document.querySelectorAll('.main').forEach(function (m) {
     else li.src = m.querySelector('img').src;
     lb.showModal();
   });
+});
+// ponencias: visor de láminas
+var pv = document.querySelector('.pv-dlg'), pvImg = pv.querySelector('img'), pvPags = [], pvI = 0;
+function pvShow(k) {
+  pvI = Math.max(0, Math.min(pvPags.length - 1, k));
+  pvImg.src = pvPags[pvI];
+  pv.querySelector('.pv-n').textContent = (pvI + 1) + ' / ' + pvPags.length;
+  pv.querySelector('.pv-prev').disabled = pvI === 0;
+  pv.querySelector('.pv-next').disabled = pvI === pvPags.length - 1;
+  if (pvPags[pvI + 1]) new Image().src = pvPags[pvI + 1];
+}
+document.querySelectorAll('.pon').forEach(function (b) {
+  b.addEventListener('click', function () {
+    pvPags = JSON.parse(b.dataset.pags); pv.querySelector('.pv-pdf').href = b.dataset.pdf;
+    pvShow(0); pv.showModal();
+  });
+});
+pv.querySelector('.pv-prev').addEventListener('click', function () { pvShow(pvI - 1); });
+pv.querySelector('.pv-next').addEventListener('click', function () { pvShow(pvI + 1); });
+pvImg.addEventListener('click', function () { pvShow(pvI + 1); });
+pv.querySelector('.pv-x').addEventListener('click', function () { pv.close(); });
+pv.addEventListener('click', function (e) { if (e.target === pv) pv.close(); });
+pv.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowRight') pvShow(pvI + 1);
+  if (e.key === 'ArrowLeft') pvShow(pvI - 1);
+});
+var tx = null;
+pvImg.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+pvImg.addEventListener('touchend', function (e) {
+  if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 40) pvShow(pvI + (dx < 0 ? 1 : -1));
 });
 lb.addEventListener('click', function (e) { if (e.target.tagName !== 'VIDEO') lb.close(); });
 lb.addEventListener('close', function () { var lv = lb.querySelector('video'); lv.pause(); lv.removeAttribute('src'); lv.load(); });

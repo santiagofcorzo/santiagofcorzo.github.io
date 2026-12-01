@@ -22,7 +22,7 @@ def im(*names):
 SECCIONES = [
  ("nuclear", "Industria nuclear",
   "Modelos de planta y de CFD para el análisis termohidráulico y la evaluación de accidentes de las centrales nucleares argentinas, en articulación con la Autoridad Regulatoria Nuclear, la CNEA y empresas del sector. Estos trabajos dieron lugar a servicios tecnológicos y publicaciones científicas.",
-  "50% 6%",
+  "50% 40%",
   [
    ("Estudios termohidráulicos en centrales tipo CANDU", "Central Nuclear Embalse · Autoridad Regulatoria Nuclear",
     "Modelo de planta de la Central Nuclear Embalse en RELAP5 para licenciamiento y evaluaciones de seguridad, complementado con modelos detallados de los tubos de presión y de los generadores de vapor.",
@@ -100,7 +100,8 @@ SECCIONES = [
   [
    ("Estudio del colapso de un tanque de combustible", "YPF",
     "Cargas hidráulicas por el impacto del fluido tras la rotura catastrófica de un tanque de almacenamiento de crudo, mecanismo de falla de los muros de contención y propuestas de rediseño. Publicado en Journal of Loss Prevention in the Process Industries.",
-    "VOF · Seguridad de procesos", [], im('09_colapso_tanque_0', '09_colapso_tanque_1')),
+    "VOF · Seguridad de procesos", [],
+    ['media/videos/tanque/%d.mp4' % i for i in range(6)] + im('09_colapso_tanque_0', '09_colapso_tanque_1')),
    ("Estudio de una pileta de decapado", "Siderar · San Nicolás",
     "Estudio fluidodinámico y térmico del proceso de decapado de chapa laminada en la planta de San Nicolás.",
     "CFD · Siderurgia", [], im('10_decapado_alto_horno_1', '10_decapado_alto_horno_2')),
@@ -118,7 +119,8 @@ SECCIONES = [
     "VOF · Diseño", [], im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
    ("Estudio de un secadero de madera", "Montevideo, Uruguay",
     "Simulación y mediciones del secado en un secadero solar tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera. Publicado en Drying Technology.",
-    "CHT fluido-sólido · Radiación solar · Mediciones", [], im(*['08_secadero_madera_%d' % i for i in range(5)])),
+    "CHT fluido-sólido · Radiación solar · Mediciones", [],
+    ['media/videos/secadero/%d.mp4' % i for i in range(2)] + im(*['08_secadero_madera_%d' % i for i in range(5)])),
   ]),
  ("viviendas", "Eficiencia energética en viviendas",
   "Modelos de transferencia de calor y ventilación para evaluar el desempeño energético de viviendas, en línea con el etiquetado de eficiencia energética de viviendas.",
@@ -127,9 +129,11 @@ SECCIONES = [
    ("Simulación de transferencia de energía en viviendas", "",
     "Modelos CFD de transferencia de calor y ventilación en una vivienda unifamiliar, y formación de docentes en el uso del software de etiquetado de viviendas.",
     "CFD · Ventilación · Etiquetado de viviendas", [], []),
-   ("Modelos de carga solar en viviendas", "",
-    "Modelado de la radiación solar sobre la envolvente para estimar las cargas térmicas de la vivienda.",
-    "Radiación solar · Cargas térmicas", [], []),
+   ("Modelos de carga solar en viviendas", "Vivienda Costera II · plan PROCREAR",
+    "Metodología en OpenFOAM para calcular la carga radiante sobre los muros exteriores de una vivienda a lo largo del día: radiación superficie a superficie con factores de forma, posición del sol según lugar, fecha y hora, e irradiancia directa y difusa de cielo despejado. Resuelve las sombras propias y las reflexiones múltiples de la geometría real. Se compararon enero y julio con orientaciones oeste y sur, y se obtuvo el flujo recibido y neto en cada superficie como base para condiciones de contorno del diseño térmico. Presentado en MECOM 2026.",
+    "OpenFOAM · Radiación superficie a superficie · Posición solar", [],
+    ['media/videos/viviendas/carga_solar_0.mp4'] + im(*['13_carga_solar_%d' % i for i in range(1, 8)]),
+    [("Ponencia MECOM 2026 (PDF)", "media/ponencias/MECOM2026_Radiacion.pdf")]),
   ]),
  ("aire", "Calidad de aire",
   "Modelos CFD de ventilación y dispersión de contaminantes en espacios cerrados y en la ciudad, para evaluar riesgos de transmisión aérea y la calidad del aire urbano.",
@@ -137,7 +141,8 @@ SECCIONES = [
   [
    ("Ventilación y dispersión de aerosoles en colectivos y subte", "Santa Fe · CABA",
     "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
-    "CFD · HVAC · Transporte de contaminantes", [], im(*['06_colectivos_subte_%d' % i for i in range(6)])),
+    "CFD · HVAC · Transporte de contaminantes", [],
+    ['media/videos/colectivos/%d.mp4' % i for i in range(7)] + im(*['06_colectivos_subte_%d' % i for i in range(6)])),
    ("Ventilación en plantas industriales", "Plantas CCU · Proactiva Ingeniería",
     "Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.",
     "CFD · Seguridad industrial", [], []),
@@ -167,6 +172,9 @@ for sid, stit, sdesc, pos, trabajos in SECCIONES:
   </header>''' % (sid, sid, pos, E(stit), E(sdesc)))
     for w in trabajos:
         tit, sub, desc, tags, temas, *r = w; rel = r[0] if r else []
+        links = r[1] if len(r) > 1 else []  # enlaces opcionales: [(texto, url)]
+        for _, u in links:
+            assert u.startswith('http') or os.path.exists(os.path.join(REPO, u)), u
         # imágenes del trabajo: las propias, o todas las de sus temas
         todas = rel or [f for _, _, fs in temas for f in fs]
         for r in todas:
@@ -180,16 +188,33 @@ for sid, stit, sdesc, pos, trabajos in SECCIONES:
       %s
       <p class="desc">%s</p>
       %s
-      <p class="tags">%s</p>
-    </div>''' % (E(tit), '<p class="loc">%s</p>' % E(sub) if sub else '', E(desc), lst, E(tags))
+      <p class="tags">%s</p>%s
+    </div>''' % (E(tit), '<p class="loc">%s</p>' % E(sub) if sub else '', E(desc), lst, E(tags),
+             ''.join('\n      <p class="wlink"><a href="%s" target="_blank" rel="noopener">%s ↗</a></p>' % (E(u), E(t)) for t, u in links))
         if todas:
             out.append('''  <article class="work wrap" data-imgs='%s'>\n    <div class="wimg">%s</div>\n    %s\n  </article>''' % (E(json.dumps(todas)), gallery(todas, tit), txt))
         else:
             out.append('  <article class="work solo wrap">\n    %s\n  </article>' % txt)
 
+# Ponencias (diapositivas): id = nombre de media/ponencias/<id>.pdf; láminas con tools/build_ponencias.py
+PONENCIAS = [
+ ("MECOM2026_Radiacion", 2026,
+  "Estudio de la transferencia de calor y efecto de la radiación exterior en una vivienda mediante mecánica de fluidos computacional",
+  "S. F. Corzo, J. Sarache, D. E. Ramajo", "MECOM 2026"),
+]
+pon = []
+for pid, y, t, au, ev in PONENCIAS:
+    pags = sorted(glob.glob(os.path.join(REPO, 'media', 'ponencias', pid, '*.webp')))
+    assert pags and os.path.exists(os.path.join(REPO, 'media', 'ponencias', pid + '.pdf')), pid
+    rel = ['media/ponencias/%s/%s' % (pid, os.path.basename(f)) for f in pags]
+    pon.append('''<li><button type="button" class="pon" data-pdf="media/ponencias/%s.pdf" data-pags='%s' aria-label="Ver diapositivas: %s">
+        <span class="pcov"><img src="%s" alt="" loading="lazy"><span class="pn">%d láminas</span></span>
+        <span class="pt">%s</span><span class="pa">%s</span><span class="pv">%s · %d</span></button></li>''' % (
+        pid, E(json.dumps(rel)), E(t), rel[0], len(rel), E(t), au.replace('S. F. Corzo', '<b>S. F. Corzo</b>'), E(ev), y))
+
 pj = open(SP + '/pubs_j.html').read(); pc = open(SP + '/pubs_c.html').read()
 nj, nc = pj.count('<li'), pc.count('<li')
 t = open(os.path.join(REPO, 'tools', 'index_tpl.html')).read()
-t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc))
+t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc)).replace('@@PON@@', '\n'.join(pon)).replace('@@NP@@', str(len(pon)))
 open(os.path.join(REPO, 'index.html'), 'w').write(t)
 print('ok', nj, nc)
