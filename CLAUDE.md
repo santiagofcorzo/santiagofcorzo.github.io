@@ -55,6 +55,8 @@ Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<
 
 - Videos de tanque y secadero (publicado 2026-12-01): de los GIF de `fuentes/videos/gif/` (mp4 a 10 fps, ~5 MB en total contra 54 MB de GIF). Tanque YPF (`media/videos/tanque/0..5`): por escenario, presión y velocidad (pressure1/tanque1, pressure2/tanque3, pressure4/tanque2). Secadero (`media/videos/secadero/0..1`): Madera (secadero + curva de temperatura) y Madera1 (corte del secadero solar).
 
+- Más videos y ponencias (2026-12-01, sin commitear hasta OK). Videos de `fuentes/videos/avi/mp4/<carpeta>` (el usuario los ordenó por trabajo): Aceite → `media/videos/aceite/0..19` (orden: Case1rig_v2, Case2lef_v2..v4, Case3acc_v2, Case4decc_v2, Case5_1..5_4, Case5_3_vs_5_1, Case5_4_vs_5_3, anim_decc1, anim_der1..3, anim_izq0, 1, 3, 4; se sacaron anim_decc2 y anim_izq2 por repetidos); Decapado (animation_x3) → `media/videos/decapado/0`; creepTermicoCANDU (TempPT_x3) → tema 2 de CANDU (`media/videos/candu/2_0`); TRIGA (LOCA, anim1, anim2) → tema 3 de otros_nuclear, pileta abierta (`media/videos/otros_nuclear/3_0..2`). Ponencias MECOM 2024 (colectivo y secadero; originales en `fuentes/ponencias/`), enlazadas también desde sus trabajos.
+
 ## Pendientes
 
 1. Sin imágenes: ACR300, "Simulación de transferencia de energía en viviendas" y ventilación en plantas. La imagen grande de viviendas es provisoria (abstracta, página 7 del A4).

@@ -104,7 +104,7 @@ SECCIONES = [
     ['media/videos/tanque/%d.mp4' % i for i in range(6)] + im('09_colapso_tanque_0', '09_colapso_tanque_1')),
    ("Estudio de una pileta de decapado", "Siderar · San Nicolás",
     "Estudio fluidodinámico y térmico del proceso de decapado de chapa laminada en la planta de San Nicolás.",
-    "CFD · Siderurgia", [], im('10_decapado_alto_horno_1', '10_decapado_alto_horno_2')),
+    "CFD · Siderurgia", [], ['media/videos/decapado/0.mp4'] + im('10_decapado_alto_horno_1', '10_decapado_alto_horno_2')),
    ("Análisis de una nave avícola", "Agrofood S.A.",
     "Simulación y mediciones de las condiciones ambientales en una nave de producción de huevos, para evitar la mortandad de aves en períodos de calor intenso y mejorar el control.",
     "Confort térmico · Mediciones · Control", [], im(*['11_nave_avicola_%d' % i for i in range(4)])),
@@ -116,11 +116,12 @@ SECCIONES = [
     "Erosión · Multifase", [], im('10_decapado_alto_horno_4', '12_desgaste_tubos_2')),
    ("Rediseño de un depósito de aceite de un auto de competición", "JAS Motorsport",
     "Evaluación de las condiciones de trabajo de un tanque de aceite sometido a las aceleraciones de competición y propuesta de mejora con herramientas de mecánica computacional.",
-    "VOF · Diseño", [], im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
+    "VOF · Diseño", [], ['media/videos/aceite/%d.mp4' % i for i in range(20)] + im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
    ("Estudio de un secadero de madera", "Montevideo, Uruguay",
     "Simulación y mediciones del secado en un secadero solar tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera. Publicado en Drying Technology.",
     "CHT fluido-sólido · Radiación solar · Mediciones", [],
-    ['media/videos/secadero/%d.mp4' % i for i in range(2)] + im(*['08_secadero_madera_%d' % i for i in range(5)])),
+    ['media/videos/secadero/%d.mp4' % i for i in range(2)] + im(*['08_secadero_madera_%d' % i for i in range(5)]),
+    [("Ponencia MECOM 2024 (PDF)", "media/ponencias/MECOM2024_Secadero.pdf")]),
   ]),
  ("viviendas", "Eficiencia energética en viviendas",
   "Modelos de transferencia de calor y ventilación para evaluar el desempeño energético de viviendas, en línea con el etiquetado de eficiencia energética de viviendas.",
@@ -142,7 +143,8 @@ SECCIONES = [
    ("Ventilación y dispersión de aerosoles en colectivos y subte", "Santa Fe · CABA",
     "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
     "CFD · HVAC · Transporte de contaminantes", [],
-    ['media/videos/colectivos/%d.mp4' % i for i in range(7)] + im(*['06_colectivos_subte_%d' % i for i in range(6)])),
+    ['media/videos/colectivos/%d.mp4' % i for i in range(7)] + im(*['06_colectivos_subte_%d' % i for i in range(6)]),
+    [("Ponencia MECOM 2024: deflectores en colectivos (PDF)", "media/ponencias/MECOM2024_Colectivo.pdf")]),
    ("Ventilación en plantas industriales", "Plantas CCU · Proactiva Ingeniería",
     "Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.",
     "CFD · Seguridad industrial", [], []),
@@ -201,6 +203,12 @@ PONENCIAS = [
  ("MECOM2026_Radiacion", 2026,
   "Estudio de la transferencia de calor y efecto de la radiación exterior en una vivienda mediante mecánica de fluidos computacional",
   "S. F. Corzo, J. Sarache, D. E. Ramajo", "MECOM 2026"),
+ ("MECOM2024_Colectivo", 2024,
+  "Design of a deflector to improve airflow inside urban buses using CFD",
+  "X. García, N. López, D. M. Godino, D. E. Ramajo, S. F. Corzo", "MECOM 2024"),
+ ("MECOM2024_Secadero", 2024,
+  "Estudio mediante CFD de un equipo de secado de madera por radiación solar",
+  "P. Galione Klot, S. F. Corzo", "MECOM 2024"),
 ]
 pon = []
 for pid, y, t, au, ev in PONENCIAS:
@@ -209,8 +217,8 @@ for pid, y, t, au, ev in PONENCIAS:
     rel = ['media/ponencias/%s/%s' % (pid, os.path.basename(f)) for f in pags]
     pon.append('''<li><button type="button" class="pon" data-pdf="media/ponencias/%s.pdf" data-pags='%s' aria-label="Ver diapositivas: %s">
         <span class="pcov"><img src="%s" alt="" loading="lazy"><span class="pn">%d láminas</span></span>
-        <span class="pt">%s</span><span class="pa">%s</span><span class="pv">%s · %d</span></button></li>''' % (
-        pid, E(json.dumps(rel)), E(t), rel[0], len(rel), E(t), au.replace('S. F. Corzo', '<b>S. F. Corzo</b>'), E(ev), y))
+        <span class="pt">%s</span><span class="pa">%s</span><span class="pv">%s</span></button></li>''' % (
+        pid, E(json.dumps(rel)), E(t), rel[0], len(rel), E(t), au.replace('S. F. Corzo', '<b>S. F. Corzo</b>'), E(ev if str(y) in ev else '%s · %d' % (ev, y))))
 
 pj = open(SP + '/pubs_j.html').read(); pc = open(SP + '/pubs_c.html').read()
 nj, nc = pj.count('<li'), pc.count('<li')
