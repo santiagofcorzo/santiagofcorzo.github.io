@@ -3,90 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Santiago F. Corzo · CFD y flujos multifásicos</title>
+  <title>Santiago F. Corzo · Portfolio de trabajos de transferencia</title>
   <meta name="description" content="Dr. Santiago F. Corzo: dinámica de fluidos computacional (CFD) aplicada a seguridad nuclear, calidad de aire y procesos industriales. CONICET · CIMEC · UNL.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-c">
-      <p class="kicker">Portfolio de trabajos · 2026</p>
-      <h1>Santiago F. <span>Corzo</span></h1>
-      <p class="lead">Doctor en Ingeniería especializado en dinámica de fluidos computacional (CFD). Simulo flujo, mezcla turbulenta y transferencia de calor para resolver problemas reales de seguridad nuclear, calidad de aire y procesos industriales.</p>
-      <p class="facts"><span>CONICET · CIMEC</span><span>UNL · FICH</span><span>Santa Fe, Argentina</span><span>OpenFOAM · RELAP5 · TRACE5</span></p>
-      <nav class="jump"><a href="#transferencia">Transferencia</a><a href="#publicaciones">Publicaciones</a><a href="#contacto">Contacto</a></nav>
+<header class="cover">
+  <div class="wrap cover-grid">
+    <div class="cover-c">
+      <img class="logos" src="media/site/logos.webp" alt="UNL · CONICET · CIMEC" width="240">
+      <h1>Portfolio de trabajos<br>de transferencia</h1>
+      <p class="who">Dr. Santiago F. Corzo <span>|</span> 2026</p>
+      <nav class="jump"><a href="#perfil">Perfil</a><a href="#transferencia">Trabajos</a><a href="#publicaciones">Publicaciones</a><a href="#contacto">Contacto</a></nav>
     </div>
-    <figure class="hero-v">
+    <figure class="cover-v">
       <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-label="Simulación de condensación sobre un banco de tubos"></video>
-      <figcaption><span>Fracción de líquido</span><span>Velocidad</span><em>Condensación en un banco de tubos · VOF, OpenFOAM</em></figcaption>
+      <figcaption>Condensación sobre un banco de tubos · fracción de líquido y velocidad · VOF, OpenFOAM</figcaption>
     </figure>
   </div>
 </header>
 
 <main>
-<section class="sec trabajos" id="transferencia">
-  <div class="wrap row">
-    <p class="kicker">Transferencia</p>
-    <div class="col">
-      <h2>Trabajos de transferencia</h2>
-      <p class="sub">Estudios realizados para organismos regulatorios, centrales nucleares y empresas, del modelo computacional a la propuesta de mejora.</p>
-    </div>
-  </div>
-@@PROYECTOS@@
-</section>
-
-<section class="sec trabajos" id="publicaciones">
-  <div class="wrap row">
-    <p class="kicker">Publicaciones</p>
-    <div class="col">
-      <h2>Publicaciones</h2>
-      <p class="sub">Artículos en revistas internacionales con referato y trabajos presentados en congresos. Cada título enlaza al artículo.</p>
-    </div>
-  </div>
-  <div class="wrap group">
-    <h3 class="row"><span class="sp"></span>Revistas internacionales <small>@@NJ@@</small></h3>
-    <ol class="pubs">
-@@PJ@@
-    </ol>
-  </div>
-  <div class="wrap group">
-    <details>
-      <summary class="row"><span class="sp"></span><h3>Congresos <small>@@NC@@</small></h3><span class="more">ver lista</span></summary>
-      <ol class="pubs">
-@@PC@@
-      </ol>
-    </details>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap row">
-    <p class="kicker">Perfil</p>
-    <div class="col">
-      <h2>Formación y capacidades</h2>
+<section class="intro" id="perfil">
+  <div class="wrap intro-grid">
+    <img class="foto" src="media/site/foto.webp" alt="Santiago F. Corzo" width="300" height="300">
+    <div class="intro-t">
+      <p class="bio">Soy ingeniero con un doctorado en ingeniería dedicado al estudio de Dinámica de Fluidos Computacional (CFD), con experiencia en el modelado numérico de fenómenos de flujo, mezcla turbulenta y transferencia de calor en sistemas de ingeniería. Mi trabajo se centra en el desarrollo y aplicación de herramientas de simulación avanzadas, principalmente con OpenFOAM, para analizar problemas complejos en energía, ingeniería mecánica y sistemas nucleares.</p>
+      <p class="bio">Participo en proyectos de investigación vinculados al análisis y la seguridad de reactores nucleares, y en el desarrollo de modelos computacionales eficientes, capaces de describir los fenómenos físicos relevantes manteniendo un equilibrio entre precisión y costo computacional.</p>
       <div class="cols">
         <div>
-          <p class="kicker">Formación</p>
+          <h4>Experiencia</h4>
+          <ul class="items">
+            <li>Investigador adjunto<small>CONICET · CIMEC, desde 2018</small></li>
+            <li>Profesor adjunto, Física I y II<small>UNL · FICH, desde 2018</small></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Formación</h4>
           <ul class="items">
             <li>Doctorado en Ingeniería, Mecánica Computacional<small>UNL, Santa Fe · 2015</small></li>
             <li>Ingeniero Mecánico<small>UNR, Rosario · 2009</small></li>
           </ul>
         </div>
         <div>
-          <p class="kicker">Actualidad</p>
-          <ul class="items">
-            <li>Investigador adjunto<small>CONICET · CIMEC, desde 2018</small></li>
-            <li>Profesor adjunto, Física I y II<small>UNL · FICH, desde 2018</small></li>
-            <li>Más de 20 artículos en revistas internacionales</li>
-          </ul>
-        </div>
-        <div>
-          <p class="kicker">Capacidades del grupo</p>
+          <h4>Capacidades del grupo</h4>
           <ul class="items">
             <li>Mecánica de fluidos y transferencia de calor y masa</li>
             <li>Termohidráulica de reactores y modelos de sistema</li>
@@ -99,27 +63,47 @@
   </div>
 </section>
 
-<section class="sec contact" id="contacto">
-  <div class="wrap row">
-    <p class="kicker">Contacto</p>
-    <div class="col">
-      <h2>¿Tenés un problema de flujo o calor?</h2>
-      <div class="cline">
-        <span class="lbl">Correo</span>
-        <a class="val" href="mailto:santiagofcorzo@gmail.com">santiagofcorzo@gmail.com</a>
-        <button type="button" data-copy="santiagofcorzo@gmail.com">Copiar</button>
-      </div>
-      <div class="cline">
-        <span class="lbl">Teléfono</span>
-        <a class="val" href="tel:+543464590937">3464 590937</a>
-        <button type="button" data-copy="3464 590937">Copiar</button>
-      </div>
+<section class="works" id="transferencia">
+@@PROYECTOS@@
+</section>
+
+<section class="pubsec" id="publicaciones">
+  <div class="band"><div class="wrap"><h2><em>Publicaciones</em></h2></div></div>
+  <div class="wrap">
+    <p class="sub">Artículos en revistas internacionales con referato y trabajos presentados en congresos. Cada título enlaza al artículo.</p>
+    <h3 class="ph3">Revistas internacionales <small>@@NJ@@</small></h3>
+    <ol class="pubs">
+@@PJ@@
+    </ol>
+    <details>
+      <summary><h3 class="ph3">Congresos <small>@@NC@@</small></h3><span class="more"></span></summary>
+      <ol class="pubs">
+@@PC@@
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2><em>¿Tenés un problema de flujo o calor?</em></h2>
+    <div class="cline">
+      <span class="lbl">Correo</span>
+      <a class="val" href="mailto:santiagofcorzo@gmail.com">santiagofcorzo@gmail.com</a>
+      <button type="button" data-copy="santiagofcorzo@gmail.com">Copiar</button>
+    </div>
+    <div class="cline">
+      <span class="lbl">Teléfono</span>
+      <a class="val" href="tel:+543464590937">3464 590937</a>
+      <button type="button" data-copy="3464 590937">Copiar</button>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">Dr. Santiago F. Corzo · Santa Fe, Argentina · 2026</div></footer>
+<footer class="foot"><div class="wrap">Dr. Santiago F. Corzo · CONICET · CIMEC · UNL · Santa Fe, Argentina · 2026</div></footer>
+
+<dialog class="lb" aria-label="Imagen ampliada"><img alt=""><button type="button" class="lb-x" aria-label="Cerrar">×</button></dialog>
 
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (b) {
@@ -130,13 +114,21 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     });
   });
 });
-// los videos de proyectos se reproducen solo cuando están en pantalla
-if ('IntersectionObserver' in window) {
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.isIntersecting ? e.target.play().catch(function () {}) : e.target.pause(); });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('video.media').forEach(function (v) { io.observe(v); });
-}
+// galería: las miniaturas cambian la imagen principal; la principal se amplía
+document.querySelectorAll('.work').forEach(function (w) {
+  var main = w.querySelector('.main img');
+  w.querySelectorAll('.thumbs button').forEach(function (t) {
+    t.addEventListener('click', function () {
+      main.src = t.dataset.src;
+      w.querySelectorAll('.thumbs button').forEach(function (x) { x.classList.toggle('on', x === t); });
+    });
+  });
+});
+var lb = document.querySelector('.lb');
+document.querySelectorAll('.main').forEach(function (m) {
+  m.addEventListener('click', function () { lb.querySelector('img').src = m.querySelector('img').src; lb.showModal(); });
+});
+lb.addEventListener('click', function () { lb.close(); });
 </script>
 </body>
 </html>

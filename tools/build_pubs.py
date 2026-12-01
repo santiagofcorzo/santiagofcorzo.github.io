@@ -1,5 +1,5 @@
 import json, sys, html, re
-SP = sys.argv[1]
+SP = sys.argv[1] if len(sys.argv) > 1 else __import__('os').path.dirname(__import__('os').path.abspath(__file__))
 cr = json.load(open(SP + '/cr_f.json'))
 amca = json.load(open(SP + '/amca_y.json'))
 E = html.escape

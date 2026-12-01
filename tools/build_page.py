@@ -1,5 +1,5 @@
-import sys, html, os, json
-SP, REPO = sys.argv[1], sys.argv[2]
+import sys, html, os, json, glob
+HERE = os.path.dirname(os.path.abspath(__file__)); SP, REPO = HERE, os.path.dirname(HERE)
 E = html.escape
 P = [  # grupo, slot, años, lugar, cliente, título, descripción, etiquetas
  ("Industria nuclear","01_candu_embalse","2012 – 2018","Central Embalse","Autoridad Regulatoria Nuclear","Seguridad en centrales tipo CANDU","Modelo termohidráulico de planta de la Central Nuclear Embalse para licenciamiento y análisis de seguridad. Se simularon pérdidas de refrigerante de distintos tamaños, roturas en líneas de vapor y alimentación, pérdida total del suministro eléctrico y creep en tubos de presión.","RELAP5 · LOCA · Station Blackout"),
@@ -15,35 +15,38 @@ P = [  # grupo, slot, años, lugar, cliente, título, descripción, etiquetas
  ("Procesos industriales","11_nave_avicola","2021","Agrofood S.A.","","Nave avícola","CFD y mediciones de las condiciones ambientales de una nave de producción de huevos, para evitar la mortandad de aves en períodos de calor intenso y mejorar el control.","Confort térmico · Control"),
  ("Procesos industriales","12_desgaste_tubos","2021","YTEC","","Desgaste en tubos de hidrocarburos","Estudio CFD del desgaste en tuberías de transporte de hidrocarburos.","Erosión · Multifase"),
 ]
-def media(slot, title):
-    d = os.path.join(REPO, 'media', 'proyectos')
-    for ext in ('mp4',):
-        f = os.path.join(d, slot + '.' + ext)
-        if os.path.exists(f):
-            poster = 'media/proyectos/%s.jpg' % slot
-            return ('<video class="media" src="media/proyectos/%s.mp4" poster="%s" muted loop playsinline preload="none" '
-                    'aria-label="%s"></video>') % (slot, poster, E(title))
-    for ext in ('webp', 'jpg', 'png'):
-        if os.path.exists(os.path.join(d, slot + '.' + ext)):
-            return '<img class="media" src="media/proyectos/%s.%s" alt="%s" loading="lazy">' % (slot, ext, E(title))
-    return '<div class="media ph" aria-hidden="true"><span>imagen pendiente</span></div>'
-out, g = [], None
+GN = {"Industria nuclear": "2", "Calidad de aire": "3", "Procesos industriales": "4"}
+def gallery(slot, title):
+    fs = sorted(glob.glob(os.path.join(REPO, 'media', 'proyectos', slot + '_*.webp')), key=lambda f: int(f.rsplit('_', 1)[1].split('.')[0]))
+    if not fs:
+        return '<div class="main ph"><span>imagen pendiente</span></div>', ''
+    rel = ['media/proyectos/' + os.path.basename(f) for f in fs]
+    main = '<button type="button" class="main" aria-label="Ampliar imagen"><img src="%s" alt="%s" loading="lazy"></button>' % (rel[0], E(title))
+    th = ''
+    if len(rel) > 1:
+        th = '<div class="thumbs">' + ''.join('<button type="button" data-src="%s"%s><img src="%s" alt="" loading="lazy"></button>' % (r, ' class="on"' if i == 0 else '', r) for i, r in enumerate(rel)) + '</div>'
+    return main, th
+out, g, k = [], None, 0
 for grp, slot, an, lug, cli, tit, desc, tags in P:
     if grp != g:
-        if g: out.append('  </div>')
-        out.append('  <div class="wrap group">\n    <h3 class="row"><span class="sp"></span>%s</h3>' % E(grp)); g = grp
-    meta = '<b>%s</b><span>%s</span>' % (E(an), E(lug)) + ('<span>%s</span>' % E(cli) if cli else '')
-    out.append('''    <article class="proj row">
-      <div class="meta">%s</div>
-      <div class="col pbody">
-        <div class="ptext"><h4>%s</h4><p>%s</p><p class="tags">%s</p></div>
-        %s
-      </div>
-    </article>''' % (meta, E(tit), E(desc), E(tags), media(slot, tit)))
-out.append('  </div>')
+        g = grp; k = 0
+        out.append('  <div class="band"><div class="wrap"><h2><em>%s. %s</em></h2></div></div>' % (GN[grp], E(grp)))
+    k += 1
+    main, th = gallery(slot, tit)
+    sub = ' · '.join(x for x in (lug, cli) if x)
+    out.append('''  <article class="work wrap">
+    <div class="wimg">%s</div>
+    <div class="wtxt">
+      <h3><em>%s.%d. %s</em></h3>
+      <p class="loc">%s <span>· %s</span></p>
+      <p class="desc">%s</p>
+      <p class="tags">%s</p>
+      %s
+    </div>
+  </article>''' % (main, GN[grp], k, E(tit), E(sub), E(an), E(desc), E(tags), th))
 pj = open(SP + '/pubs_j.html').read(); pc = open(SP + '/pubs_c.html').read()
 nj, nc = pj.count('<li'), pc.count('<li')
-t = open(SP + '/index_tpl.html').read()
+t = open(os.path.join(REPO, 'tools', 'index_tpl.html')).read()
 t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc))
 open(os.path.join(REPO, 'index.html'), 'w').write(t)
 print('ok', nj, nc)
