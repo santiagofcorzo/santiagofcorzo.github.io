@@ -12,8 +12,11 @@ Esta carpeta es el **único lugar de trabajo de la web**: todo lo que se use par
 | `index.html` | **Generado** por `tools/build_page.py` — no editar a mano | sí |
 | `style.css` | Estilos (se edita directo) | sí |
 | `tools/index_tpl.html` | Plantilla de la página | sí |
-| `tools/build_page.py` | Lista de trabajos de transferencia (`P`) + arma `index.html` | sí |
+| `tools/build_page.py` | Contenido de trabajos (`SECCIONES`) + arma `index.html` | sí |
 | `tools/build_pubs.py` | Publicaciones (`cr_f.json` Crossref, `amca_y.json` OJS AMCA) → `pubs_j.html` / `pubs_c.html` | sí |
+| `tools/build_heroes.py` | Imágenes grandes de los 4 títulos principales (páginas del A4 en `fuentes/fotos/_de_figma/<pág>/00_*.png`) → `media/secciones/<id>.webp` en grises | sí |
+| `fuentes/textos/` | `Temas` (títulos y subtítulos, fuente de verdad) y `CurriculumVitae.pdf` (detalle; datos personales) | no |
+| `tools/build_temas_img.py` | Figuras de cada tema → `media/temas/<trabajo>/<tema>_<k>.webp` | sí |
 | `tools/render_boiling.py` | `pvpython` → cuadros 1920×1080 en grises del caso de film boiling (video de portada) | sí |
 | `media/` | Lo que se publica: `hero.*`, `site/` (logos, foto, portada), `proyectos/<slot>_<n>.webp` | sí |
 | `fuentes/fotos/` | Fotos originales por proyecto + `_de_figma/` (export del portfolio A4) | no |
@@ -31,6 +34,8 @@ Esta carpeta es el **único lugar de trabajo de la web**: todo lo que se use par
 
 Imágenes de proyecto: convertir a `.webp` con nombre `<slot>_<n>.webp` (slot = `01_candu_embalse`, …); `build_page.py` las toma solas, la `_0` es la principal.
 
+Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<k>.jpg` (miniatura/póster); `T()` los pone antes de las figuras del tema. Van fuera de `media/temas/` porque `build_temas_img.py` borra esa carpeta. Original en `fuentes/videos/`. Codificar sin audio y sin franjas negras: `ffmpeg -i fuentes/videos/X.mp4 -an -vf "crop=…,format=yuv420p" -c:v libx264 -crf 28 -preset slow -movflags +faststart media/videos/<trabajo>/<tema>_<k>.mp4` y el póster con `-ss <t> -frames:v 1 -q:v 4 …jpg`. En la galería el video se reproduce mudo y la rotación espera a que termine; al hacer clic se abre ampliado con controles. Videos en PTS: `otros_nuclear/1_0` (original `fuentes/videos/PTS1.mp4`, concentración) y `otros_nuclear/1_1` (armado de los 37 PNG de `fuentes/videos/PTS2/`, temperatura: `ffmpeg -framerate 6 -i fuentes/videos/PTS2/Video1.%04d.png -vf "crop=830:660:260:14,format=yuv420p" -c:v libx264 -crf 26 -preset slow -movflags +faststart …/1_1.mp4`; póster = cuadro 27).
+
 ## Estado (2026-12-01)
 
 - **Publicado el 2026-12-01**: `rediseno` se fusionó en `main` (fast-forward, `5eb8794`) y está en línea. Contenido: encabezado con video, solo publicaciones (28 journals + 48 congresos) + trabajos de transferencia con galerías, se mantienen Perfil y Contacto, se quitó Clientes; estética del portfolio A4 de Figma (portada negra, títulos Figtree Bold Italic, imágenes en grises, colores #1d2939 / #30374f).
@@ -38,10 +43,14 @@ Imágenes de proyecto: convertir a `.webp` con nombre `<slot>_<n>.webp` (slot = 
 - Regenerar video: `pvpython tools/render_boiling.py fuentes/sim_boiling/case.foam <dir>` (sale 1854×1011) y `ffmpeg -framerate 24 -start_number 45 -i <dir>/b_%04d.png -vf "crop=1796:1008:29:0,scale=1280:-2,format=yuv420p" -c:v libx264 -crf 28 -preset slow -movflags +faststart -an media/boiling.mp4`.
 - Caso de boiling terminado (t = 2.75 s); cuadros completos en `fuentes/sim_boiling/frames_full/`. Pendiente mover el caso a `fuentes/` (1.5 GB) o borrar los tiempos intermedios.
 
+- Trabajos reorganizados (2026-12-01, sin commitear hasta OK): títulos y subtítulos según `fuentes/textos/Temas` (archivo del usuario), detalle tomado de `fuentes/textos/CurriculumVitae.pdf` (CV SIGEVA, con datos personales: NUNCA publicar ni commitear). Cuatro títulos principales con imagen grande en grises (`media/secciones/<id>.webp`, estilo apertura del A4): Industria nuclear, Otros aportes en la industria, Eficiencia energética en viviendas, Calidad de aire (este último no está en Temas: se agregó como 4.º por el CV y lo que ya había; confirmar con el usuario). Los subtítulos NO llevan imagen grande: galería (principal + miniaturas) a la izquierda y texto + lista de temas a la derecha; sin galería si no hay imágenes. Sin números ni años. Todo el contenido está en `SECCIONES` de `tools/build_page.py`, con las imágenes asignadas a mano (las de `10_*` y `12_*` estaban mezcladas: alto horno 10_0/10_3, decapado 10_1/10_2, desgaste 10_4/12_2, depósito de aceite 12_0/12_1). `04_smr_reflector_0` (reflector SMR) quedó sin usar: no está en Temas.
+
+- Temas con pestaña propia (2026-12-01, sin commitear hasta OK): en los trabajos nucleares cada tema (a, b, c… de Temas) es una pestaña con su descripción y sus figuras. La galería rota en bucle (3,5 s; pausa con el mouse encima; respeta prefers-reduced-motion) con todas las figuras del trabajo; hover sobre un tema muestra sus figuras + descripción, clic lo fija, al salir del trabajo vuelve a lo general. En celular la galería va debajo de la lista. Figuras por tema: `tools/build_temas_img.py` (mapa tema → figuras de las páginas de detalle del A4) → `media/temas/<trabajo>/<tema>_<k>.webp`; descripciones en `T(...)` de `tools/build_page.py`. Las imágenes viejas `media/proyectos/01-05_*` se borraron (quedan en git).
+
 ## Pendientes
 
-1. Falta imagen de `07_ventilacion_plantas`.
-2. Revisar imágenes de terceros que vienen del A4 (fuente INVAP, torres de enfriamiento, corte CANDU) y textos de relleno copiados en páginas de detalle.
+1. Sin imágenes: ACR300, viviendas (2 trabajos) y ventilación en plantas. La imagen grande de viviendas es provisoria (abstracta, página 7 del A4).
+2. Imágenes posiblemente de terceros: la grande de "Otros aportes en la industria" (tuberías, página 5 del A4) y, dentro de galerías, la fuente INVAP y textos de relleno copiados en páginas de detalle.
 3. Visor 3D interactivo del tanque (three.js, glTF + colores por vértice, slider de tiempo, campos p / von Mises) como sección; datos en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion/case`.
 
 ## Reglas de contenido

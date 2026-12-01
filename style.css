@@ -51,22 +51,44 @@ h1 { font-weight: 400; font-size: 64px; line-height: 1.08; letter-spacing: -.5px
 .band { background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,.92) 38%, rgba(255,255,255,.35) 75%, rgba(255,255,255,.6) 100%), #fff url(media/site/franja.webp) left 75% / 110% auto no-repeat; padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .band h2 { font-size: 40px; line-height: 1.1; color: var(--ink); }
 
-/* ---------- trabajos ---------- */
-.work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--line); align-items: start; }
-.band + .work, .work:last-child { border-bottom-color: var(--line); }
+/* ---------- títulos principales (apertura estilo portfolio A4: imagen grande en grises + título) ---------- */
+.sec { padding: 72px 0 8px; border-top: 1px solid var(--line); }
+.shero { position: relative; width: 100%; aspect-ratio: 16 / 7; max-height: 560px; overflow: hidden; background: #fff; }
+.shero img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+.shero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff 100%); }
+.sec h2 { font-size: 48px; line-height: 1.1; margin-top: 14px; }
+.sdesc { font-style: italic; font-weight: 500; font-size: 18px; line-height: 1.6; color: var(--ink2); margin-top: 14px; max-width: 900px; }
+
+/* ---------- trabajos (subtítulos) ---------- */
+.work { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; padding: 48px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.work:last-child { border-bottom: 0; }
+.work.solo { grid-template-columns: minmax(0, 1fr); }
+.work.solo .wtxt { max-width: 900px; }
 .main { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
 .main img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.main.ph { display: flex; align-items: center; justify-content: center; cursor: default; background: repeating-linear-gradient(135deg, #eaecf0 0 8px, #f9fafb 8px 16px); }
-.main.ph span { font: 400 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.main video { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.main [hidden], .lb [hidden] { display: none; }
 .wtxt h3 { font-size: 26px; line-height: 1.25; }
 .loc { font-style: italic; font-size: 18px; color: var(--ink2); margin-top: 6px; }
-.loc span { color: var(--muted); }
-.desc { font-style: italic; font-weight: 500; font-size: 16px; line-height: 1.55; color: var(--ink2); margin-top: 18px; }
-.tags { font: 400 12px var(--mono); color: var(--muted); margin-top: 14px; }
-.thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.desc { font-style: italic; font-weight: 500; font-size: 16px; line-height: 1.55; color: var(--ink2); margin-top: 16px; }
+.main img { transition: opacity .25s; }
+.tlab { margin-top: 20px; font-weight: 700; font-size: 14px; color: var(--ink); }
+.tlab small { font-weight: 400; font-style: italic; color: var(--muted); }
+.temas { margin-top: 8px; display: flex; flex-direction: column; }
+.temas li { border-left: 2px solid var(--line); }
+.tema { display: block; width: 100%; text-align: left; padding: 7px 10px 7px 14px; font-size: 15px; line-height: 1.4; color: var(--ink2); transition: background .15s; }
+.tema:hover, .tema:focus-visible { background: var(--soft); color: var(--ink); }
+.temas li.on { border-left-color: var(--ink); background: var(--soft); }
+.temas li.on .tema { font-weight: 600; color: var(--ink); }
+.tdesc { display: none; padding: 0 12px 12px 14px; font-style: italic; font-size: 14.5px; line-height: 1.55; color: var(--ink2); }
+.temas li.on .tdesc { display: block; }
+.tags { font: 400 12px var(--mono); color: var(--muted); margin-top: 16px; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .thumbs button { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #d9d9d9; border: 2px solid transparent; }
 .thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumbs button.on { border-color: var(--ink); }
+.thumbs button.vid { position: relative; }
+.thumbs button.vid::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 0 3px rgba(0,0,0,.7)); }
 .thumbs button:hover { border-color: var(--muted); }
 
 /* ---------- publicaciones ---------- */
@@ -102,12 +124,13 @@ details[open] .more::after { content: "ocultar −"; }
 /* ---------- visor de imágenes ---------- */
 .lb { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; margin: auto; }
 .lb::backdrop { background: rgba(0,0,0,.85); }
-.lb img { display: block; max-width: 94vw; max-height: 92vh; background: #fff; border-radius: 8px; }
+.lb img, .lb video { display: block; max-width: 94vw; max-height: 92vh; background: #fff; border-radius: 8px; }
 .lb-x { position: fixed; top: 14px; right: 20px; color: #fff; font-size: 36px; line-height: 1; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .work { grid-template-columns: 1fr; gap: 24px; }
+  .work:has(.temas) .wimg { order: 2; }
   .intro-grid { flex-direction: column; gap: 28px; }
   .cols { flex-direction: column; gap: 22px; }
 }
@@ -123,7 +146,12 @@ details[open] .more::after { content: "ocultar −"; }
   .band { padding: 36px 0; }
   .band h2, .contact h2 { font-size: 28px; }
   .work { padding: 36px 0; }
+  .sec { padding-top: 44px; }
+  .shero { aspect-ratio: 4 / 3; }
+  .sec h2 { font-size: 32px; }
+  .sdesc { font-size: 16.5px; }
   .wtxt h3 { font-size: 22px; }
+  .loc { font-size: 16.5px; }
   .thumbs button { width: 54px; height: 54px; }
   .pub { grid-template-columns: 1fr; gap: 4px; }
   .cline { flex-direction: column; align-items: flex-start; gap: 6px; }

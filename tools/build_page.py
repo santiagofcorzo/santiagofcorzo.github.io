@@ -1,49 +1,192 @@
-import sys, html, os, json, glob
+"""Arma index.html a partir de tools/index_tpl.html.
+Contenido de trabajos: títulos y subtítulos del archivo Temas (sin números ni años) + detalle del CV."""
+import html, os, glob, json
 HERE = os.path.dirname(os.path.abspath(__file__)); SP, REPO = HERE, os.path.dirname(HERE)
 E = html.escape
-P = [  # grupo, slot, años, lugar, cliente, título, descripción, etiquetas
- ("Industria nuclear","01_candu_embalse","2012 – 2018","Central Embalse","Autoridad Regulatoria Nuclear","Seguridad en centrales tipo CANDU","Modelo termohidráulico de planta de la Central Nuclear Embalse para licenciamiento y análisis de seguridad. Se simularon pérdidas de refrigerante de distintos tamaños, roturas en líneas de vapor y alimentación, pérdida total del suministro eléctrico y creep en tubos de presión.","RELAP5 · LOCA · Station Blackout"),
- ("Industria nuclear","02_atucha","2013 – 2022","Atucha I y II","Autoridad Regulatoria Nuclear","Estudios termohidráulicos en Atucha I y II","Construcción y puesta a punto de modelos de planta, complementados con modelos CFD del recipiente de presión y los canales de refrigeración. Se evaluaron pérdida de flujo, roturas en el circuito moderador y pérdida de suministro en la máquina de recambio.","RELAP5 · CFD · Accidentes base de diseño"),
- ("Industria nuclear","03_carem","2022 – hoy","CAREM-25","CNEA","Modelado del sistema primario del reactor CAREM","Análisis CFD de generadores de vapor, envolvente del núcleo, domo, inyección de agua en el downcomer y sistemas rompesifones, junto con eventos de despresurización y un modelo integral de la vasija.","OpenFOAM · Transferencia de calor conjugada · Bifásico"),
- ("Industria nuclear","04_smr_reflector","2023 – 2024","Reactores modulares","CONICET · CNPq","Refrigeración del reflector en reactores SMR","Modelado multifísico de reactores modulares pequeños, con foco en la refrigeración del reflector mediante transferencia de calor conjugada.","OpenFOAM · CHT"),
- ("Industria nuclear","05_rompesifones","2017 – 2024","Reactores de investigación","","Sistemas rompesifones y otros estudios","Simulación y ensayos de sistemas rompesifones en reactores tipo pileta abierta, piletas de combustible gastado, el reactor TRIGA IPR-R1 y mezclado en la facilidad ROCOM.","VOF · Validación experimental · Acople 0D/3D"),
- ("Calidad de aire","06_colectivos_subte","2021 – 2023","Transporte público","Santa Fe · CABA","Ventilación y dispersión de aerosoles en colectivos y subte","Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.","CFD · HVAC · Transporte de contaminantes"),
- ("Calidad de aire","07_ventilacion_plantas","2023","Plantas CCU","Proactiva Ingeniería","Ventilación en plantas industriales","Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.","CFD · Seguridad industrial"),
- ("Procesos industriales","08_secadero_madera","2024","Montevideo, Uruguay","","Secadero de madera","Simulación y mediciones del secado en un secadero tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera.","CHT fluido-sólido · Mediciones"),
- ("Procesos industriales","09_colapso_tanque","2015","YPF","","Colapso de un tanque de almacenamiento","Cargas hidráulicas por el impacto del fluido tras la rotura catastrófica de un tanque, mecanismo de falla de las contenciones y propuestas de rediseño.","VOF · Seguridad de procesos"),
- ("Procesos industriales","10_decapado_alto_horno","2015 · 2019","Ternium · Siderar","","Línea de decapado y tope de alto horno","Flujo y condiciones térmicas en la línea de decapado de chapa laminada, y distribución de temperatura por la descarga de gases en el tope de un alto horno.","Termohidráulica · Siderurgia"),
- ("Procesos industriales","11_nave_avicola","2021","Agrofood S.A.","","Nave avícola","CFD y mediciones de las condiciones ambientales de una nave de producción de huevos, para evitar la mortandad de aves en períodos de calor intenso y mejorar el control.","Confort térmico · Control"),
- ("Procesos industriales","12_desgaste_tubos","2021","YTEC","","Desgaste en tubos de hidrocarburos","Estudio CFD del desgaste en tuberías de transporte de hidrocarburos.","Erosión · Multifase"),
+
+def T(work, temas):
+    """Lista de temas (título, descripción, figuras de media/temas/<work>/<i>_<k>.webp)."""
+    res = []
+    for i, (tt, dd) in enumerate(temas, 1):
+        k = lambda f: int(f.rsplit('_', 1)[1].split('.')[0])
+        vs = sorted(glob.glob(os.path.join(REPO, 'media', 'videos', work, '%d_*.mp4' % i)), key=k)
+        fs = sorted(glob.glob(os.path.join(REPO, 'media', 'temas', work, '%d_*.webp' % i)), key=k)
+        res.append((tt, dd, [os.path.relpath(f, REPO) for f in vs + fs]))
+    return res
+
+def im(*names):
+    return ['media/proyectos/%s.webp' % n for n in names]
+
+# Títulos principales: id, título, texto, encuadre de la imagen grande (media/secciones/<id>.webp), trabajos.
+# Cada trabajo: título, lugar · cliente, descripción, etiquetas, temas (lista), imágenes.
+SECCIONES = [
+ ("nuclear", "Industria nuclear",
+  "Modelos de planta y de CFD para el análisis termohidráulico y la evaluación de accidentes de las centrales nucleares argentinas, en articulación con la Autoridad Regulatoria Nuclear, la CNEA y empresas del sector. Estos trabajos dieron lugar a servicios tecnológicos y publicaciones científicas.",
+  "50% 6%",
+  [
+   ("Estudios termohidráulicos en centrales tipo CANDU", "Central Nuclear Embalse · Autoridad Regulatoria Nuclear",
+    "Modelo de planta de la Central Nuclear Embalse en RELAP5 para licenciamiento y evaluaciones de seguridad, complementado con modelos detallados de los tubos de presión y de los generadores de vapor.",
+    "RELAP5 · LOCA · Station Blackout · Creep",
+    T('candu', [
+     ("Evaluación de seguridad en centrales tipo CANDU empleando modelos de planta",
+      "Construcción del modelo de planta (primario, secundario y sistemas de control) para licenciamiento ante la ARN. Para cada evento se analizaron la evolución del accidente, la secuencia y los criterios de aceptación: pérdida del suministro eléctrico principal, trip de turbina, cierre espurio de válvulas, pérdidas de refrigerante de distintos tamaños, roturas en tubos del GV, en líneas de vapor y de alimentación, bloqueo de canal y station blackout."),
+     ("Estudio de deformación por creep térmico en tubos de presión",
+      "Deformación por creep a alta temperatura de los tubos de presión de Zr-2,5 %Nb durante un station blackout, acoplando la termohidráulica del canal con el modelo de deformación. Publicado en Nuclear Engineering and Design y en International Journal of Pressure Vessels and Piping."),
+     ("Estudios detallados de los generadores de vapor",
+      "Modelos CFD del generador de vapor (haz de tubos, separadores y bafles) con evaporación en el secundario, comparados con el código de sistema en ambas ramas."),
+    ])),
+   ("Estudios termohidráulicos en centrales Atucha I y II", "Atucha I y II · Autoridad Regulatoria Nuclear",
+    "Modelos de planta en RELAP5 de Atucha I y II y modelos CFD del recipiente de presión y de los canales combustibles, para evaluaciones de seguridad de la ARN.",
+    "RELAP5 · CFD · Accidentes base de diseño",
+    T('atucha', [
+     ("Modelos detallados de la vasija de presión",
+      "Modelos CFD del recipiente de presión de Atucha II: distribución de caudal entre canales, mezcla en los plenos y perfiles de velocidad, fracción de vacío y temperatura."),
+     ("Estudio de la evaporación en canales combustibles",
+      "Modelo 3D de un canal de refrigeración para calcular la transferencia de calor y la evaporación entre las barras combustibles."),
+     ("Evaluación de seguridad en la central Atucha I empleando modelos de planta",
+      "Modelo termohidráulico y neutrónico de Atucha I en RELAP para distintas condiciones de operación, y evolución de la máquina de recambio ante la pérdida total del suministro eléctrico."),
+     ("Evaluación de seguridad en la central Atucha II empleando modelos de planta",
+      "Modelo de planta (primario, moderador, secundario y control) con estado estacionario y accidentes operacionales y de base de diseño: pérdida del suministro eléctrico principal, apagado de bombas principales, pérdida de vacío en el condensador, trip de turbina, LOCA en el sistema moderador y station blackout en la máquina de recambio. Publicado en Nuclear Engineering and Design."),
+    ])),
+   ("Estudios termohidráulicos en la central CAREM", "CAREM-25 · CNEA",
+    "Modelado CFD del sistema primario del reactor CAREM-25, acompañando las etapas de diseño y licenciamiento.",
+    "OpenFOAM · Transferencia de calor conjugada · Bifásico",
+    T('carem', [
+     ("Análisis de los sistemas rompesifones",
+      "Análisis CFD de la Tee rompesifones en las cañerías del reactor: ruptura del sifón y alternativas de rediseño."),
+     ("Análisis de la transferencia de energía en la zona del tabique del GV",
+      "Modelo termohidráulico acoplado de los plenos del generador de vapor para evaluar la transferencia de energía en el tabique y las zonas de mayor carga térmica."),
+     ("Estudio de la transferencia de energía en el domo",
+      "Flujo y mezclado en el domo, estratificación térmica y transferencia de energía en la zona superior de la vasija."),
+     ("Análisis de la transferencia de energía en los tubos del GV",
+      "Modelo CFD del haz de tubos helicoidales: transferencia de calor primario-secundario, coeficientes por tubo y distribución de temperaturas en el GV."),
+     ("Estudio de un evento de despresurización brusca en la vasija",
+      "Evento de pérdida de refrigerante con descarga líquido-vapor en cañerías: evolución de la presión y del caudal."),
+     ("Evaluación de la transferencia de energía en los internos de los GV",
+      "Distribución de temperatura y transferencia de energía en los componentes internos de los generadores de vapor, para verificar sus condiciones térmicas."),
+     ("Evaluación de la transferencia de calor en la envolvente del núcleo",
+      "Cálculo CFD de la envolvente del núcleo en operación: transferencia de calor, temperaturas y gradientes en el barrel y en el agua estanca."),
+     ("Modelo de vasija completa",
+      "Modelo 3D integral de la vasija que acopla núcleo, generadores de vapor y downcomer, aplicado a la inyección de agua en la maniobra de arranque."),
+    ])),
+   ("Estudios termohidráulicos en el reactor ACR300", "ACR-300 · MEITNER Energy",
+    "Modelos termohidráulicos en RELAP para el reactor modular ACR-300.",
+    "RELAP5 · Contención · MSLB",
+    T('acr300', [
+     ("Desarrollo de modelos termohidráulicos para evaluar la contención",
+      "Modelo de la contención del ACR-300 desarrollado en RELAP."),
+     ("Modelos detallados de los generadores de vapor",
+      "Modelos detallados de los generadores de vapor, aplicados al estudio de pérdida de refrigerante por rotura de la línea de vapor principal (MSLB)."),
+    ])),
+   ("Otros aportes en el sector nuclear", "Reactores de investigación y PWR",
+    "Estudios con CFD y códigos de sistema, en buena parte validados con datos experimentales y publicados en revistas internacionales, junto con grupos de Argentina y Brasil.",
+    "VOF · CFD · Validación experimental · Acople 0D/3D",
+    T('otros_nuclear', [
+     ("Estudios de pressurized thermal shock (PTS) en vasijas de reactores PWR",
+      "Mezclado del agua fría inyectada en la vasija de un PWR, base para evaluar el choque térmico presurizado, validado con la facilidad ROCOM mediante CFD y TRACE5."),
+     ("Estudios de la limitación de flujo a contracorriente (CCFL) en reactores PWR",
+      "Flujo a contracorriente en la pierna caliente de un PWR con modelos VOF-RANS y RELAP5, validados con experimentos aire-agua. Publicado en Nuclear Engineering and Design."),
+     ("Análisis de seguridad en reactores de pileta abierta",
+      "Sistema de refrigeración de reactores de pileta abierta con un enfoque multidominio que acopla modelos de sistema y CFD. Publicado en Nuclear Engineering and Design."),
+     ("Evaluación de la refrigeración de combustibles gastados en repositorios geológicos",
+      "Comportamiento térmico del combustible gastado en un repositorio geológico (canister, fundición de hierro, bentonita y roca), comparando ANSYS y OpenFOAM."),
+     ("Estudio de sistemas rompesifones convencionales",
+      "Sistemas rompesifones de reactores de investigación tipo pileta abierta, simulados con CFD y validados con ensayos. Publicado en Journal of Nuclear Engineering and Radiation Science."),
+    ])),
+  ]),
+ ("industria", "Otros aportes en la industria",
+  "Servicios tecnológicos y proyectos con empresas, donde la mecánica computacional ayuda a entender una falla, rediseñar un componente o mejorar un proceso productivo.",
+  "50% 40%",
+  [
+   ("Estudio del colapso de un tanque de combustible", "YPF",
+    "Cargas hidráulicas por el impacto del fluido tras la rotura catastrófica de un tanque de almacenamiento de crudo, mecanismo de falla de los muros de contención y propuestas de rediseño. Publicado en Journal of Loss Prevention in the Process Industries.",
+    "VOF · Seguridad de procesos", [], im('09_colapso_tanque_0', '09_colapso_tanque_1')),
+   ("Estudio de una pileta de decapado", "Siderar · San Nicolás",
+    "Estudio fluidodinámico y térmico del proceso de decapado de chapa laminada en la planta de San Nicolás.",
+    "CFD · Siderurgia", [], im('10_decapado_alto_horno_1', '10_decapado_alto_horno_2')),
+   ("Análisis de una nave avícola", "Agrofood S.A.",
+    "Simulación y mediciones de las condiciones ambientales en una nave de producción de huevos, para evitar la mortandad de aves en períodos de calor intenso y mejorar el control.",
+    "Confort térmico · Mediciones · Control", [], im(*['11_nave_avicola_%d' % i for i in range(4)])),
+   ("Transferencia de calor en el tope de un alto horno", "Ternium Argentina · San Nicolás",
+    "Simulación CFD de la transferencia de calor y la distribución de temperatura por la descarga de gases en el tope del Alto Horno N.º 2.",
+    "CFD · Transferencia de calor · Siderurgia", [], im('10_decapado_alto_horno_0', '10_decapado_alto_horno_3')),
+   ("Desgaste en tubos de hidrocarburos", "YTEC",
+    "Estudio CFD del desgaste erosivo en tuberías de transporte de hidrocarburos.",
+    "Erosión · Multifase", [], im('10_decapado_alto_horno_4', '12_desgaste_tubos_2')),
+   ("Rediseño de un depósito de aceite de un auto de competición", "JAS Motorsport",
+    "Evaluación de las condiciones de trabajo de un tanque de aceite sometido a las aceleraciones de competición y propuesta de mejora con herramientas de mecánica computacional.",
+    "VOF · Diseño", [], im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
+   ("Estudio de un secadero de madera", "Montevideo, Uruguay",
+    "Simulación y mediciones del secado en un secadero solar tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera. Publicado en Drying Technology.",
+    "CHT fluido-sólido · Radiación solar · Mediciones", [], im(*['08_secadero_madera_%d' % i for i in range(5)])),
+  ]),
+ ("viviendas", "Eficiencia energética en viviendas",
+  "Modelos de transferencia de calor y ventilación para evaluar el desempeño energético de viviendas, en línea con el etiquetado de eficiencia energética de viviendas.",
+  "50% 50%",
+  [
+   ("Simulación de transferencia de energía en viviendas", "",
+    "Modelos CFD de transferencia de calor y ventilación en una vivienda unifamiliar, y formación de docentes en el uso del software de etiquetado de viviendas.",
+    "CFD · Ventilación · Etiquetado de viviendas", [], []),
+   ("Modelos de carga solar en viviendas", "",
+    "Modelado de la radiación solar sobre la envolvente para estimar las cargas térmicas de la vivienda.",
+    "Radiación solar · Cargas térmicas", [], []),
+  ]),
+ ("aire", "Calidad de aire",
+  "Modelos CFD de ventilación y dispersión de contaminantes en espacios cerrados y en la ciudad, para evaluar riesgos de transmisión aérea y la calidad del aire urbano.",
+  "50% 0%",
+  [
+   ("Ventilación y dispersión de aerosoles en colectivos y subte", "Santa Fe · CABA",
+    "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
+    "CFD · HVAC · Transporte de contaminantes", [], im(*['06_colectivos_subte_%d' % i for i in range(6)])),
+   ("Ventilación en plantas industriales", "Plantas CCU · Proactiva Ingeniería",
+    "Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.",
+    "CFD · Seguridad industrial", [], []),
+  ]),
 ]
-GN = {"Industria nuclear": "2", "Calidad de aire": "3", "Procesos industriales": "4"}
-def gallery(slot, title):
-    fs = sorted(glob.glob(os.path.join(REPO, 'media', 'proyectos', slot + '_*.webp')), key=lambda f: int(f.rsplit('_', 1)[1].split('.')[0]))
-    if not fs:
-        return '<div class="main ph"><span>imagen pendiente</span></div>', ''
-    rel = ['media/proyectos/' + os.path.basename(f) for f in fs]
-    main = '<button type="button" class="main" aria-label="Ampliar imagen"><img src="%s" alt="%s" loading="lazy"></button>' % (rel[0], E(title))
-    th = ''
-    if len(rel) > 1:
-        th = '<div class="thumbs">' + ''.join('<button type="button" data-src="%s"%s><img src="%s" alt="" loading="lazy"></button>' % (r, ' class="on"' if i == 0 else '', r) for i, r in enumerate(rel)) + '</div>'
-    return main, th
-out, g, k = [], None, 0
-for grp, slot, an, lug, cli, tit, desc, tags in P:
-    if grp != g:
-        g = grp; k = 0
-        out.append('  <div class="band"><div class="wrap"><h2><em>%s. %s</em></h2></div></div>' % (GN[grp], E(grp)))
-    k += 1
-    main, th = gallery(slot, tit)
-    sub = ' · '.join(x for x in (lug, cli) if x)
-    out.append('''  <article class="work wrap">
-    <div class="wimg">%s</div>
-    <div class="wtxt">
-      <h3><em>%s.%d. %s</em></h3>
-      <p class="loc">%s <span>· %s</span></p>
-      <p class="desc">%s</p>
-      <p class="tags">%s</p>
-      %s
+
+def poster(r):
+    """Miniatura: la imagen, o para un video (.mp4) su cuadro fijo (.jpg al lado)."""
+    return r[:-4] + '.jpg' if r.endswith('.mp4') else r
+
+def gallery(rel, title):
+    v = rel[0].endswith('.mp4')
+    main = ('<button type="button" class="main" aria-label="Ampliar"><img src="%s" alt="%s" loading="lazy"%s>'
+            '<video muted playsinline preload="none" poster="%s"%s></video></button>') % (
+        poster(rel[0]), E(title), ' hidden' if v else '', poster(rel[0]), ' src="%s"' % rel[0] if v else ' hidden')
+    th = '<div class="thumbs">' + ''.join('<button type="button" data-src="%s" class="%s" aria-label="Ver"><img src="%s" alt="" loading="lazy"></button>' % (r, ' '.join(c for c in ('on' if i == 0 else '', 'vid' if r.endswith('.mp4') else '') if c), poster(r)) for i, r in enumerate(rel)) + '</div>' if len(rel) > 1 else '<div class="thumbs"></div>'
+    return main + th
+
+out = []
+for sid, stit, sdesc, pos, trabajos in SECCIONES:
+    out.append('''  <header class="sec" id="%s">
+    <div class="wrap">
+      <div class="shero"><img src="media/secciones/%s.webp" alt="" style="object-position:%s" loading="lazy"></div>
+      <h2><em>%s</em></h2>
+      <p class="sdesc">%s</p>
     </div>
-  </article>''' % (main, GN[grp], k, E(tit), E(sub), E(an), E(desc), E(tags), th))
+  </header>''' % (sid, sid, pos, E(stit), E(sdesc)))
+    for w in trabajos:
+        tit, sub, desc, tags, temas, *r = w; rel = r[0] if r else []
+        # imágenes del trabajo: las propias, o todas las de sus temas
+        todas = rel or [f for _, _, fs in temas for f in fs]
+        for r in todas:
+            assert os.path.exists(os.path.join(REPO, r)) and os.path.exists(os.path.join(REPO, poster(r))), r
+        lst = ''
+        if temas:
+            items = ''.join('''<li><button type="button" class="tema" aria-pressed="false" data-imgs='%s'><span>%s</span></button><p class="tdesc">%s</p></li>''' % (E(json.dumps(fs)), E(tt), E(dd)) for tt, dd, fs in temas)
+            lst = '<p class="tlab">Temas <small>· pasá el mouse o tocá un tema para ver el detalle</small></p><ul class="temas">%s</ul>' % items
+        txt = '''<div class="wtxt">
+      <h3><em>%s</em></h3>
+      %s
+      <p class="desc">%s</p>
+      %s
+      <p class="tags">%s</p>
+    </div>''' % (E(tit), '<p class="loc">%s</p>' % E(sub) if sub else '', E(desc), lst, E(tags))
+        if todas:
+            out.append('''  <article class="work wrap" data-imgs='%s'>\n    <div class="wimg">%s</div>\n    %s\n  </article>''' % (E(json.dumps(todas)), gallery(todas, tit), txt))
+        else:
+            out.append('  <article class="work solo wrap">\n    %s\n  </article>' % txt)
+
 pj = open(SP + '/pubs_j.html').read(); pc = open(SP + '/pubs_c.html').read()
 nj, nc = pj.count('<li'), pc.count('<li')
 t = open(os.path.join(REPO, 'tools', 'index_tpl.html')).read()
