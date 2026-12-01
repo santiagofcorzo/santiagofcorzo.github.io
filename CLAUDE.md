@@ -35,12 +35,13 @@ Imágenes de proyecto: convertir a `.webp` con nombre `<slot>_<n>.webp` (slot = 
 
 - `main` = versión publicada (conversión de Figma, página "Web").
 - Rama **`rediseno`** (local, sin push): 2 commits — encabezado con video, solo publicaciones (28 journals + 48 congresos) + trabajos de transferencia con galerías, se mantienen Perfil y Contacto, se quitó Clientes; estética del portfolio A4 de Figma (portada negra, títulos Figtree Bold Italic, imágenes en grises, colores #1d2939 / #30374f).
-- Sin commitear: portada con video a pantalla completa de fondo (`media/boiling.mp4` + `boiling.jpg` — **todavía no existen**).
-- Video de portada: simulación de film boiling 2D en `fuentes/sim_boiling` (endTime 2.75 s). Al terminar: `pvpython tools/render_boiling.py fuentes/sim_boiling/case.foam <dir_cuadros>`, codificar `media/boiling.mp4` (liviano, loop, sin audio) y `media/boiling.jpg` (poster). Cuando termine, mover el caso a `fuentes/` (ojo: 1.5 GB, disco al 94 %).
+- Portada con video de fondo HECHA (2026-12-01, sin commitear hasta OK del usuario): `media/boiling.mp4` (1280×718, 7.3 s, 24 fps, 690 KB, cuadros 45–219 del caso para saltear el arranque con película plana) + `media/boiling.jpg` (cuadro 150). Video anclado abajo (`object-position: 50% 100%`) para que se vea la placa; leyenda con sombra. Capturas en `fuentes/capturas/`.
+- Regenerar video: `pvpython tools/render_boiling.py fuentes/sim_boiling/case.foam <dir>` (sale 1854×1011) y `ffmpeg -framerate 24 -start_number 45 -i <dir>/b_%04d.png -vf "crop=1796:1008:29:0,scale=1280:-2,format=yuv420p" -c:v libx264 -crf 28 -preset slow -movflags +faststart -an media/boiling.mp4`.
+- Caso de boiling terminado (t = 2.75 s); cuadros completos en `fuentes/sim_boiling/frames_full/`. Pendiente mover el caso a `fuentes/` (1.5 GB) o borrar los tiempos intermedios.
 
 ## Pendientes
 
-1. Video de portada (arriba) y revisar la portada en escritorio y celular.
+1. OK del usuario sobre la portada → commit.
 2. Falta imagen de `07_ventilacion_plantas`.
 3. Revisar imágenes de terceros que vienen del A4 (fuente INVAP, torres de enfriamiento, corte CANDU) y textos de relleno copiados en páginas de detalle.
 4. Merge `rediseno` → `main` y push, con OK del usuario.
