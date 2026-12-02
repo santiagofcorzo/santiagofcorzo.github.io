@@ -17,7 +17,7 @@ Esta carpeta es el **único lugar de trabajo de la web**: todo lo que se use par
 | `tools/build_heroes.py` | Imágenes grandes de los 4 títulos principales (páginas del A4 en `fuentes/fotos/_de_figma/<pág>/00_*.png`) → `media/secciones/<id>.webp` en grises | sí |
 | `fuentes/textos/` | `Temas` (títulos y subtítulos, fuente de verdad), `CurriculumVitae.pdf` (SIGEVA) y `CVa-SCORZO_2026.pdf` (último CV del usuario); ambos con datos personales | no |
 | `tools/pubs.json`, `tools/web.json` | **Generados** por `build_pubs.py` / `build_page.py`: publicaciones, trabajos y ponencias en JSON para el CV | sí |
-| `fuentes/cv/` | CV privado (repo git propio, solo local): `datos.yaml` + `plantilla.tex` + `build_cv.py` → `CV_Corzo.pdf` con Tectonic (`~/.local/bin/tectonic`). Ver su README | no |
+| `fuentes/cv/` | CV privado (repo git propio, privado en GitHub: `santiagofcorzo/cv`): `datos.yaml` + `plantilla.tex` + `build_cv.py` → `CV_Corzo.pdf` con Tectonic (`~/.local/bin/tectonic`). Ver su README | no |
 | `tools/build_temas_img.py` | Figuras de cada tema → `media/temas/<trabajo>/<tema>_<k>.webp` | sí |
 | `tools/render_boiling.py` | `pvpython` → cuadros 1920×1080 en grises del caso de film boiling (video de portada) | sí |
 | `media/` | Lo que se publica: `hero.*`, `site/` (logos, foto, portada), `proyectos/<slot>_<n>.webp` | sí |
