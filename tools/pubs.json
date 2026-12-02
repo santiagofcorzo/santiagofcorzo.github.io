@@ -37,6 +37,22 @@
   },
   {
    "y": 2025,
+   "t": "Development of a boundary-coupled CFD model for collimated-diffusive radiation",
+   "a": [
+    "J. S. Piña",
+    "J. C. Catalano",
+    "M. C. Cortizo",
+    "C. M. Venier",
+    "C. I. Pairetti",
+    "S. F. Corzo",
+    "D. Godino",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.ijheatmasstransfer.2025.127170",
+   "v": "International Journal of Heat and Mass Transfer"
+  },
+  {
+   "y": 2025,
    "t": "Numerical analysis of counter-current flow limitation in a horizontal hot-leg with elbow using RELAP5 and VOF–RANS models",
    "a": [
     "J. S. Piña",
