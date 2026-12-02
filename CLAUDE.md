@@ -61,6 +61,8 @@ Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<
 
 - CV (2026-12-02): `fuentes/cv/` arma `CV_Corzo.pdf` (`make` ahí: regenera los JSON de la web y compila). Estética de la web (portada negra, Figtree Bold Italic, #1d2939/#30374f). Artículos, congresos, líneas de trabajo y ponencias salen de la web; lo demás de `datos.yaml` (unión de `CVa-SCORZO_2026.pdf` + SIGEVA). Lo que el CV tiene y la web no: `journals_extra` (1) y `congresos_extra` (~26); si se suman a la web, `build_cv.py` avisa. **Privado: nunca al repo público.**
 
+- Detonación en recipientes (2026-12-02): trabajo nuevo en "Otros aportes en la industria", después del tanque YPF. Video `media/videos/detonacion/0.mp4` (1600 px, crf 27, 2,1 MB; póster en t = 24 s) del original `fuentes/videos/detonacion_tanque.mp4` (demo LinkedIn hecha en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion`). Geometría descriptiva, no la del cliente; sin nombrar al cliente.
+
 ## Pendientes
 
 1. Sin imágenes: ACR300, "Simulación de transferencia de energía en viviendas" y ventilación en plantas. La imagen grande de viviendas es provisoria (abstracta, página 7 del A4).

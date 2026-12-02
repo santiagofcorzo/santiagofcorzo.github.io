@@ -154,6 +154,14 @@
      "enlaces": []
     },
     {
+     "titulo": "Detonación en el interior de recipientes",
+     "lugar": "",
+     "texto": "Respuesta estructural de un recipiente cilíndrico de acero ante una detonación interna. En lugar de resolver el gas reactivo, la detonación entra como una condición de borde propia en OpenFOAM: un frente de presión que barre la pared interior a la velocidad de Chapman-Jouguet, con pico, decaimiento y valle de presión. Así se obtiene, con una sola simulación estructural de bajo costo, la evolución de las tensiones de von Mises en la envolvente y en los anclajes. Surge de un trabajo para un cliente industrial; la geometría que se muestra es descriptiva.",
+     "etiquetas": "OpenFOAM · Elastodinámica · Condición de borde propia",
+     "temas": [],
+     "enlaces": []
+    },
+    {
      "titulo": "Estudio de una pileta de decapado",
      "lugar": "Siderar · San Nicolás",
      "texto": "Estudio fluidodinámico y térmico del proceso de decapado de chapa laminada en la planta de San Nicolás.",

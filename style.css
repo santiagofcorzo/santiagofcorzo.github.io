@@ -114,16 +114,16 @@ summary::-webkit-details-marker { display: none; }
 details[open] .more::after { content: "ocultar −"; }
 
 /* ---------- contacto ---------- */
-.contact { background: var(--black) url(media/site/portada.webp) right center / cover no-repeat; color: #fff; padding: 72px 0; }
+.contact { background: linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.86)), url(media/site/portada.webp) right center / cover no-repeat; color: var(--black); padding: 72px 0; }
 .contact h2 { font-size: 40px; margin-bottom: 8px; }
 .cline { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
-.cline .lbl { width: 120px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: .75; }
+.cline .lbl { width: 120px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: .8; }
 .cline .val { font-weight: 600; font-size: 26px; }
 .cline .val.net { display: inline-flex; align-items: center; gap: 12px; }
 .cline .ico { width: 30px; height: 30px; flex: none; border-radius: 5px; }
 .cline .val:hover { text-decoration: underline; text-underline-offset: 4px; }
-.cline button { font-size: 13px; color: #fff; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 6px 14px; }
-.cline button:hover { background: #fff; color: var(--black); }
+.cline button { font-size: 13px; color: var(--black); border: 1px solid rgba(11,11,12,.6); border-radius: 999px; padding: 6px 14px; }
+.cline button:hover { background: var(--black); color: #fff; }
 .foot { padding: 22px 0; font-size: 13px; color: var(--muted); }
 
 /* ---------- visor de imágenes ---------- */
