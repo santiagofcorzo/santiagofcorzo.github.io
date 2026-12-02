@@ -228,6 +228,23 @@ PONENCIAS = [
   "Estudio mediante CFD de un equipo de secado de madera por radiación solar",
   "P. Galione Klot, S. F. Corzo", "MECOM 2024"),
 ]
+# Curso de OpenFOAM: video que recorre las láminas del material (fuentes/cursos/CURSO_OpenFOAM.pdf, sin las de terceros)
+CURSO_IMGS = ['media/videos/cursos/openfoam.mp4']
+CURSO_TXT = """<div class="wtxt">
+      <h3><em>Introducción al modelado por mecánica computacional en OpenFOAM</em></h3>
+      <p class="desc">Curso teórico-práctico de 20 h en el que cada tema se trabaja sobre un caso armado de principio a fin: geometría y malla, condiciones de borde, esquemas numéricos, simulación y post-proceso.</p>
+      <ul class="mods">
+        <li><b>Introducción a OpenFOAM:</b> volúmenes finitos, estructura del código, archivos de configuración, pre y post-proceso con ParaView.</li>
+        <li><b>Mecánica de fluidos:</b> flujo estacionario y transitorio (simpleFoam, pimpleFoam), condiciones de borde, convergencia, functionObjects, setFields, cálculo en paralelo y medios porosos.</li>
+        <li><b>Turbulencia y transferencia de energía:</b> modelos k-ε y k-ω SST, leyes de pared, convección natural y deformación de sólidos.</li>
+        <li><b>Mallado, multifase y calor conjugado:</b> blockMesh y snappyHexMesh, VOF y dos fluidos, chtMultiRegionFoam.</li>
+      </ul>
+      <p class="tags">OpenFOAM · ParaView · CFD · Turbulencia · Multifase · CHT</p>
+    </div>"""
+for r in CURSO_IMGS:
+    assert os.path.exists(os.path.join(REPO, r)) and os.path.exists(os.path.join(REPO, poster(r))), r
+cur = ["""  <article class="work wrap" data-imgs='%s'>\n    <div class="wimg">%s</div>\n    %s\n  </article>""" % (
+    E(json.dumps(CURSO_IMGS)), gallery(CURSO_IMGS, 'Curso de OpenFOAM'), CURSO_TXT)]
 pon = []
 for pid, y, t, au, ev in PONENCIAS:
     pags = sorted(glob.glob(os.path.join(REPO, 'media', 'ponencias', pid, '*.webp')))
@@ -241,7 +258,7 @@ for pid, y, t, au, ev in PONENCIAS:
 pj = open(SP + '/pubs_j.html').read(); pc = open(SP + '/pubs_c.html').read()
 nj, nc = pj.count('<li'), pc.count('<li')
 t = open(os.path.join(REPO, 'tools', 'index_tpl.html')).read()
-t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc)).replace('@@PON@@', '\n'.join(pon)).replace('@@NP@@', str(len(pon)))
+t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc)).replace('@@PON@@', '\n'.join(pon)).replace('@@NP@@', str(len(pon))).replace('@@CURSOS@@', '\n'.join(cur))
 open(os.path.join(REPO, 'index.html'), 'w').write(t)
 # datos para otros usos (CV): trabajos y ponencias en JSON
 json.dump(dict(secciones=[dict(id=sid, titulo=stit, texto=sdesc, trabajos=[dict(titulo=w[0], lugar=w[1], texto=w[2], etiquetas=w[3],

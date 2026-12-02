@@ -73,6 +73,9 @@ Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<
 
 - Calidad de aire urbana (2026-12-02): trabajo nuevo al final de "Calidad de aire", galería `media/proyectos/14_urbano_0..6.webp` (0–2 del paper Atmospheric Environment 2026, `fuentes/urbano/imgpaper/p-010, p-011, p-009`; 3–6 de la ponencia MECOM 2026 de Mendoza, `fuentes/urbano/img8884/i-101, i-108, i-087, i-096`), enlace al DOI 10.1016/j.atmosenv.2026.122337. Primera imagen: `14_urbano_7` = figura propia del ciclo fotoestacionario NO–NO₂–O₃ (reacciones 5–7 del paper) + NO₂ con sol pleno / media sombra (`tools/build_fig_fotoquimica.py`, matplotlib con Figtree de `fuentes/cv/fonts`). Ponencia `MECOM2026_Urbano` (de `ID8884`, Mendoza primera autora; el usuario dio el OK) en PONENCIAS y enlazada desde el trabajo. En `fuentes/urbano/` también quedaron `ID8984` (= ponencia de radiación en viviendas, ya publicada) e `ID8995` (silo HI-STORM, TRACE5, Messiga et al.; sin usar todavía).
 
+- Cursos (publicado 2026-12-02): sección `#cursos` "Cursos y capacitaciones en CFD" entre Publicaciones y Contacto (link en el menú). Un bloque tipo trabajo: video `media/videos/cursos/openfoam.mp4` (+ .jpg = lámina 87) que recorre el material a 4 láminas/s (35 s, 3 MB) + descripción por temas (`CURSO_TXT` en `build_page.py`). Láminas en `fuentes/cursos/frames/` (pdftoppm 1280 px), secuencia en `fuentes/cursos/seq/`; se excluyen la 1 (portada con "MODELADOa") y las de terceros 3, 110, 112, 114, 118, 119, 131, 137, 142–144. Regenerar: `ffmpeg -framerate 4 -i fuentes/cursos/seq/%04d.png -an -vf format=yuv420p -c:v libx264 -crf 26 -preset slow -r 4 -movflags +faststart media/videos/cursos/openfoam.mp4`. El PDF NO se publica. Sin tarjetas de ARN / Meitner / Física (el usuario las sacó).
+- Fondo gris de secciones: #e4e7ec (el --soft era muy claro); en celular `.shero` 2:1.
+
 ## Pendientes
 
 1. Sin imágenes: ACR300, "Simulación de transferencia de energía en viviendas".
