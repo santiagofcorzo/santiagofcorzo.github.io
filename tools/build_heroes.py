@@ -7,8 +7,8 @@ SRC = os.path.join(REPO, 'fuentes', 'fotos', '_de_figma')
 MAP = {  # título principal -> página del A4 cuya imagen grande se usa
     'nuclear': '2-1',     # corte del edificio del reactor CANDU (portfolio A4, página 2-1)
     'industria': '5',     # apertura "Aportes en la industria" del A4 (posible foto de stock)
-    'viviendas': '7',     # provisoria: apertura "Capacidades técnicas" del A4
-    'aire': '3',          # esquema del colectivo (publicación propia)
+    # 'viviendas': la arma tools/build_hero_viviendas.py (render + simulación, en color)
+    # 'aire': la arma tools/build_hero_aire.py (colectivo + instantes de concentración, en color)
 }
 out = os.path.join(REPO, 'media', 'secciones'); os.makedirs(out, exist_ok=True)
 for slot, pg in MAP.items():

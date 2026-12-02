@@ -129,7 +129,7 @@ SECCIONES = [
   ]),
  ("viviendas", "Eficiencia energética en viviendas",
   "Modelos de transferencia de calor y ventilación para evaluar el desempeño energético de viviendas, en línea con el etiquetado de eficiencia energética de viviendas.",
-  "50% 50%",
+  "68% 50%",
   [
    ("Simulación de transferencia de energía en viviendas", "",
     "Modelos CFD de transferencia de calor y ventilación en una vivienda unifamiliar, y formación de docentes en el uso del software de etiquetado de viviendas.",
@@ -142,7 +142,7 @@ SECCIONES = [
   ]),
  ("aire", "Calidad de aire",
   "Modelos CFD de ventilación y dispersión de contaminantes en espacios cerrados y en la ciudad, para evaluar riesgos de transmisión aérea y la calidad del aire urbano.",
-  "50% 0%",
+  "72% 0%",
   [
    ("Ventilación y dispersión de aerosoles en colectivos y subte", "Santa Fe · CABA",
     "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
@@ -151,7 +151,13 @@ SECCIONES = [
     [("Ponencia MECOM 2024: deflectores en colectivos (PDF)", "media/ponencias/MECOM2024_Colectivo.pdf")]),
    ("Ventilación en plantas industriales", "Plantas CCU · Proactiva Ingeniería",
     "Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.",
-    "CFD · Seguridad industrial", [], []),
+    "CFD · Seguridad industrial", [], im(*['07_ventilacion_plantas_%d' % i for i in range(8)])),
+   ("Calidad de aire en entornos urbanos y reacciones fotoquímicas", "",
+    "Modelos CFD en OpenFOAM de la dispersión de los contaminantes que emite el tránsito en cañones urbanos y manzanas de baja altura. Con reactingFoam se resuelve la química fotoestacionaria NO–NO₂–O₃, con una modificación propia para tener en cuenta la sombra de los edificios sobre la fotólisis, y se evaluó el efecto de la geometría del cañón, la velocidad del viento y la posición del sol: ignorar la química subestima el NO₂, y en cañones profundos la exposición a nivel peatón crece hasta un 33 %. En 3D se estudió además el transporte de gases y de material particulado (Euler–Lagrange) en distintas configuraciones de manzanas. Publicado en Atmospheric Environment y presentado en MECOM 2026.",
+    "OpenFOAM · reactingFoam · Química atmosférica · Euler–Lagrange", [],
+    im(*['14_urbano_%d' % i for i in (7, 0, 1, 2, 3, 4, 5, 6)]),  # 7 = ciclo fotoquímico (tools/build_fig_fotoquimica.py)
+    [("Artículo en Atmospheric Environment (2026)", "https://doi.org/10.1016/j.atmosenv.2026.122337"),
+     ("Ponencia MECOM 2026: dispersión en geometrías urbanas (PDF)", "media/ponencias/MECOM2026_Urbano.pdf")]),
   ]),
 ]
 
@@ -167,15 +173,19 @@ def gallery(rel, title):
     th = '<div class="thumbs">' + ''.join('<button type="button" data-src="%s" class="%s" aria-label="Ver"><img src="%s" alt="" loading="lazy"></button>' % (r, ' '.join(c for c in ('on' if i == 0 else '', 'vid' if r.endswith('.mp4') else '') if c), poster(r)) for i, r in enumerate(rel)) + '</div>' if len(rel) > 1 else '<div class="thumbs"></div>'
     return main + th
 
+HERO_COLOR = {'viviendas', 'aire'}  # portadas que van en color (las demás, en grises)
 out = []
-for sid, stit, sdesc, pos, trabajos in SECCIONES:
+for k, (sid, stit, sdesc, pos, trabajos) in enumerate(SECCIONES):
+    if k: out.append('  </section>')
+    # fondo alternado blanco / gris para separar los títulos principales
+    out.append('  <section class="grupo%s">' % (' gris' if k % 2 else ''))
     out.append('''  <header class="sec" id="%s">
     <div class="wrap">
-      <div class="shero"><img src="media/secciones/%s.webp" alt="" style="object-position:%s" loading="lazy"></div>
+      <div class="shero"><img src="media/secciones/%s.webp" alt=""%s style="object-position:%s" loading="lazy"></div>
       <h2><em>%s</em></h2>
       <p class="sdesc">%s</p>
     </div>
-  </header>''' % (sid, sid, pos, E(stit), E(sdesc)))
+  </header>''' % (sid, sid, ' class="color"' if sid in HERO_COLOR else '', pos, E(stit), E(sdesc)))
     for w in trabajos:
         tit, sub, desc, tags, temas, *r = w; rel = r[0] if r else []
         links = r[1] if len(r) > 1 else []  # enlaces opcionales: [(texto, url)]
@@ -201,9 +211,13 @@ for sid, stit, sdesc, pos, trabajos in SECCIONES:
             out.append('''  <article class="work wrap" data-imgs='%s'>\n    <div class="wimg">%s</div>\n    %s\n  </article>''' % (E(json.dumps(todas)), gallery(todas, tit), txt))
         else:
             out.append('  <article class="work solo wrap">\n    %s\n  </article>' % txt)
+out.append('  </section>')
 
 # Ponencias (diapositivas): id = nombre de media/ponencias/<id>.pdf; láminas con tools/build_ponencias.py
 PONENCIAS = [
+ ("MECOM2026_Urbano", 2026,
+  "Simulación CFD de la dispersión de contaminantes gaseosos y particulados en geometrías urbanas",
+  "M. I. Mendoza, S. F. Corzo, D. E. Ramajo", "MECOM 2026"),
  ("MECOM2026_Radiacion", 2026,
   "Estudio de la transferencia de calor y efecto de la radiación exterior en una vivienda mediante mecánica de fluidos computacional",
   "S. F. Corzo, J. Sarache, D. E. Ramajo", "MECOM 2026"),

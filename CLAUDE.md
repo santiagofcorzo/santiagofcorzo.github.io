@@ -63,9 +63,19 @@ Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<
 
 - Detonación en recipientes (2026-12-02): trabajo nuevo en "Otros aportes en la industria", después del tanque YPF. Video `media/videos/detonacion/0.mp4` (1600 px, crf 27, 2,1 MB; póster en t = 24 s) del original `fuentes/videos/detonacion_tanque.mp4` (demo LinkedIn hecha en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion`). Geometría descriptiva, no la del cliente; sin nombrar al cliente.
 
+- Portada de viviendas (2026-12-02): `tools/build_hero_viviendas.py` arma `media/secciones/viviendas.webp` en color (única portada sin grises: `HERO_COLOR` en `build_page.py` + `.shero img.color`): render de la carátula de MECOM 2026 a la izquierda y flujo de calor simulado sobre la vivienda (`fuentes/radiacion/costera.png`, julio 16 h, imagen que pasó el usuario) a la derecha, corte diagonal; encuadre 68% 50%. `build_heroes.py` ya no toca viviendas. El render de la carátula es el de la vivienda del plan PROCREAR (de terceros); el usuario pidió usarlo.
+
+- Portada de calidad de aire (2026-12-02): `tools/build_hero_aire.py` arma `media/secciones/aire.webp` en color según el boceto del usuario (`fuentes/capturas/boceto_portada_aire.png`): colectivo con líneas de corriente (panel a de `_de_figma/3/02_*`) a la izquierda y los instantes 0, 4, 8 y 12 s de la concentración (`_de_figma/3/01_*`) apilados a la derecha; todo por encima del degradado blanco de `.shero`; encuadre 72% 0%. `build_heroes.py` ya solo arma nuclear e industria.
+
+- Ventilación en plantas (2026-12-02): galería `media/proyectos/07_ventilacion_plantas_0..7.webp` de los informes CCU (`fuentes/ventilacion/`: PDF, capturas del usuario, `img/` = imágenes incrustadas en los PDF, `limpias/` = capturas sin la marca "Preliminar" rearmadas con esas imágenes). 0 = planta 3D (c5), 1 = líneas de corriente en planta (c7), 2 = 4 paneles de velocidad (c6), 3 = sala de compresores (c0), 4 = ductos A–D 3D (c4), 5 = cortes ductos A–D (c3), 6 = colector, 7 = U y p en el colector. El usuario confirmó publicar la geometría de la planta.
+
+- Secciones (2026-12-02): cada título principal con sus trabajos va en `<section class="grupo">`, con fondo alternado blanco / gris (`.grupo.gris`, var `--bg` que también usa el degradado de la portada). Portadas de sección a 2/3 del ancho (`.shero` 66.667%, máx. 374 px de alto, esquinas redondeadas; en celular, ancho completo). El usuario dejó la portada de viviendas con el render PROCREAR tal cual.
+
+- Calidad de aire urbana (2026-12-02): trabajo nuevo al final de "Calidad de aire", galería `media/proyectos/14_urbano_0..6.webp` (0–2 del paper Atmospheric Environment 2026, `fuentes/urbano/imgpaper/p-010, p-011, p-009`; 3–6 de la ponencia MECOM 2026 de Mendoza, `fuentes/urbano/img8884/i-101, i-108, i-087, i-096`), enlace al DOI 10.1016/j.atmosenv.2026.122337. Primera imagen: `14_urbano_7` = figura propia del ciclo fotoestacionario NO–NO₂–O₃ (reacciones 5–7 del paper) + NO₂ con sol pleno / media sombra (`tools/build_fig_fotoquimica.py`, matplotlib con Figtree de `fuentes/cv/fonts`). Ponencia `MECOM2026_Urbano` (de `ID8884`, Mendoza primera autora; el usuario dio el OK) en PONENCIAS y enlazada desde el trabajo. En `fuentes/urbano/` también quedaron `ID8984` (= ponencia de radiación en viviendas, ya publicada) e `ID8995` (silo HI-STORM, TRACE5, Messiga et al.; sin usar todavía).
+
 ## Pendientes
 
-1. Sin imágenes: ACR300, "Simulación de transferencia de energía en viviendas" y ventilación en plantas. La imagen grande de viviendas es provisoria (abstracta, página 7 del A4).
+1. Sin imágenes: ACR300, "Simulación de transferencia de energía en viviendas".
 2. Imágenes posiblemente de terceros: la grande de "Otros aportes en la industria" (tuberías, página 5 del A4) y, dentro de galerías, la fuente INVAP y textos de relleno copiados en páginas de detalle.
 3. Visor 3D interactivo del tanque (three.js, glTF + colores por vértice, slider de tiempo, campos p / von Mises) como sección; datos en `~/Escritorio/tmp/Esterilizador/ExplosionTanque/TanqueDetonacion/case`.
 

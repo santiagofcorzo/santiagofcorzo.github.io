@@ -269,11 +269,35 @@
      "etiquetas": "CFD · Seguridad industrial",
      "temas": [],
      "enlaces": []
+    },
+    {
+     "titulo": "Calidad de aire en entornos urbanos y reacciones fotoquímicas",
+     "lugar": "",
+     "texto": "Modelos CFD en OpenFOAM de la dispersión de los contaminantes que emite el tránsito en cañones urbanos y manzanas de baja altura. Con reactingFoam se resuelve la química fotoestacionaria NO–NO₂–O₃, con una modificación propia para tener en cuenta la sombra de los edificios sobre la fotólisis, y se evaluó el efecto de la geometría del cañón, la velocidad del viento y la posición del sol: ignorar la química subestima el NO₂, y en cañones profundos la exposición a nivel peatón crece hasta un 33 %. En 3D se estudió además el transporte de gases y de material particulado (Euler–Lagrange) en distintas configuraciones de manzanas. Publicado en Atmospheric Environment y presentado en MECOM 2026.",
+     "etiquetas": "OpenFOAM · reactingFoam · Química atmosférica · Euler–Lagrange",
+     "temas": [],
+     "enlaces": [
+      {
+       "texto": "Artículo en Atmospheric Environment (2026)",
+       "url": "https://doi.org/10.1016/j.atmosenv.2026.122337"
+      },
+      {
+       "texto": "Ponencia MECOM 2026: dispersión en geometrías urbanas (PDF)",
+       "url": "media/ponencias/MECOM2026_Urbano.pdf"
+      }
+     ]
     }
    ]
   }
  ],
  "ponencias": [
+  {
+   "id": "MECOM2026_Urbano",
+   "anio": 2026,
+   "titulo": "Simulación CFD de la dispersión de contaminantes gaseosos y particulados en geometrías urbanas",
+   "autores": "M. I. Mendoza, S. F. Corzo, D. E. Ramajo",
+   "evento": "MECOM 2026"
+  },
   {
    "id": "MECOM2026_Radiacion",
    "anio": 2026,
