@@ -117,8 +117,10 @@ details[open] .more::after { content: "ocultar −"; }
 .contact { background: var(--black) url(media/site/portada.webp) right center / cover no-repeat; color: #fff; padding: 72px 0; }
 .contact h2 { font-size: 40px; margin-bottom: 8px; }
 .cline { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
-.cline .lbl { width: 90px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: .75; }
+.cline .lbl { width: 120px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: .75; }
 .cline .val { font-weight: 600; font-size: 26px; }
+.cline .val.net { display: inline-flex; align-items: center; gap: 12px; }
+.cline .ico { width: 30px; height: 30px; flex: none; border-radius: 5px; }
 .cline .val:hover { text-decoration: underline; text-underline-offset: 4px; }
 .cline button { font-size: 13px; color: #fff; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: 6px 14px; }
 .cline button:hover { background: #fff; color: var(--black); }
@@ -159,6 +161,7 @@ details[open] .more::after { content: "ocultar −"; }
   .pub { grid-template-columns: 1fr; gap: 4px; }
   .cline { flex-direction: column; align-items: flex-start; gap: 6px; }
   .cline .val { font-size: 19px; }
+  .cline .ico { width: 24px; height: 24px; }
 }
 
 /* ponencias */
