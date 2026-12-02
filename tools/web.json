@@ -1,0 +1,291 @@
+{
+ "secciones": [
+  {
+   "id": "nuclear",
+   "titulo": "Industria nuclear",
+   "texto": "Modelos de planta y de CFD para el análisis termohidráulico y la evaluación de accidentes de las centrales nucleares argentinas, en articulación con la Autoridad Regulatoria Nuclear, la CNEA y empresas del sector. Estos trabajos dieron lugar a servicios tecnológicos y publicaciones científicas.",
+   "trabajos": [
+    {
+     "titulo": "Estudios termohidráulicos en centrales tipo CANDU",
+     "lugar": "Central Nuclear Embalse · Autoridad Regulatoria Nuclear",
+     "texto": "Modelo de planta de la Central Nuclear Embalse en RELAP5 para licenciamiento y evaluaciones de seguridad, complementado con modelos detallados de los tubos de presión y de los generadores de vapor.",
+     "etiquetas": "RELAP5 · LOCA · Station Blackout · Creep",
+     "temas": [
+      {
+       "titulo": "Evaluación de seguridad en centrales tipo CANDU empleando modelos de planta",
+       "texto": "Construcción del modelo de planta (primario, secundario y sistemas de control) para licenciamiento ante la ARN. Para cada evento se analizaron la evolución del accidente, la secuencia y los criterios de aceptación: pérdida del suministro eléctrico principal, trip de turbina, cierre espurio de válvulas, pérdidas de refrigerante de distintos tamaños, roturas en tubos del GV, en líneas de vapor y de alimentación, bloqueo de canal y station blackout."
+      },
+      {
+       "titulo": "Estudio de deformación por creep térmico en tubos de presión",
+       "texto": "Deformación por creep a alta temperatura de los tubos de presión de Zr-2,5 %Nb durante un station blackout, acoplando la termohidráulica del canal con el modelo de deformación. Publicado en Nuclear Engineering and Design y en International Journal of Pressure Vessels and Piping."
+      },
+      {
+       "titulo": "Estudios detallados de los generadores de vapor",
+       "texto": "Modelos CFD del generador de vapor (haz de tubos, separadores y bafles) con evaporación en el secundario, comparados con el código de sistema en ambas ramas."
+      }
+     ],
+     "enlaces": []
+    },
+    {
+     "titulo": "Estudios termohidráulicos en centrales Atucha I y II",
+     "lugar": "Atucha I y II · Autoridad Regulatoria Nuclear",
+     "texto": "Modelos de planta en RELAP5 de Atucha I y II y modelos CFD del recipiente de presión y de los canales combustibles, para evaluaciones de seguridad de la ARN.",
+     "etiquetas": "RELAP5 · CFD · Accidentes base de diseño",
+     "temas": [
+      {
+       "titulo": "Modelos detallados de la vasija de presión",
+       "texto": "Modelos CFD del recipiente de presión de Atucha II: distribución de caudal entre canales, mezcla en los plenos y perfiles de velocidad, fracción de vacío y temperatura."
+      },
+      {
+       "titulo": "Estudio de la evaporación en canales combustibles",
+       "texto": "Modelo 3D de un canal de refrigeración para calcular la transferencia de calor y la evaporación entre las barras combustibles."
+      },
+      {
+       "titulo": "Evaluación de seguridad en la central Atucha I empleando modelos de planta",
+       "texto": "Modelo termohidráulico y neutrónico de Atucha I en RELAP para distintas condiciones de operación, y evolución de la máquina de recambio ante la pérdida total del suministro eléctrico."
+      },
+      {
+       "titulo": "Evaluación de seguridad en la central Atucha II empleando modelos de planta",
+       "texto": "Modelo de planta (primario, moderador, secundario y control) con estado estacionario y accidentes operacionales y de base de diseño: pérdida del suministro eléctrico principal, apagado de bombas principales, pérdida de vacío en el condensador, trip de turbina, LOCA en el sistema moderador y station blackout en la máquina de recambio. Publicado en Nuclear Engineering and Design."
+      }
+     ],
+     "enlaces": []
+    },
+    {
+     "titulo": "Estudios termohidráulicos en la central CAREM",
+     "lugar": "CAREM-25 · CNEA",
+     "texto": "Modelado CFD del sistema primario del reactor CAREM-25, acompañando las etapas de diseño y licenciamiento.",
+     "etiquetas": "OpenFOAM · Transferencia de calor conjugada · Bifásico",
+     "temas": [
+      {
+       "titulo": "Análisis de los sistemas rompesifones",
+       "texto": "Análisis CFD de la Tee rompesifones en las cañerías del reactor: ruptura del sifón y alternativas de rediseño."
+      },
+      {
+       "titulo": "Análisis de la transferencia de energía en la zona del tabique del GV",
+       "texto": "Modelo termohidráulico acoplado de los plenos del generador de vapor para evaluar la transferencia de energía en el tabique y las zonas de mayor carga térmica."
+      },
+      {
+       "titulo": "Estudio de la transferencia de energía en el domo",
+       "texto": "Flujo y mezclado en el domo, estratificación térmica y transferencia de energía en la zona superior de la vasija."
+      },
+      {
+       "titulo": "Análisis de la transferencia de energía en los tubos del GV",
+       "texto": "Modelo CFD del haz de tubos helicoidales: transferencia de calor primario-secundario, coeficientes por tubo y distribución de temperaturas en el GV."
+      },
+      {
+       "titulo": "Estudio de un evento de despresurización brusca en la vasija",
+       "texto": "Evento de pérdida de refrigerante con descarga líquido-vapor en cañerías: evolución de la presión y del caudal."
+      },
+      {
+       "titulo": "Evaluación de la transferencia de energía en los internos de los GV",
+       "texto": "Distribución de temperatura y transferencia de energía en los componentes internos de los generadores de vapor, para verificar sus condiciones térmicas."
+      },
+      {
+       "titulo": "Evaluación de la transferencia de calor en la envolvente del núcleo",
+       "texto": "Cálculo CFD de la envolvente del núcleo en operación: transferencia de calor, temperaturas y gradientes en el barrel y en el agua estanca."
+      },
+      {
+       "titulo": "Modelo de vasija completa",
+       "texto": "Modelo 3D integral de la vasija que acopla núcleo, generadores de vapor y downcomer, aplicado a la inyección de agua en la maniobra de arranque."
+      }
+     ],
+     "enlaces": []
+    },
+    {
+     "titulo": "Estudios termohidráulicos en el reactor ACR300",
+     "lugar": "ACR-300 · MEITNER Energy",
+     "texto": "Modelos termohidráulicos en RELAP para el reactor modular ACR-300.",
+     "etiquetas": "RELAP5 · Contención · MSLB",
+     "temas": [
+      {
+       "titulo": "Desarrollo de modelos termohidráulicos para evaluar la contención",
+       "texto": "Modelo de la contención del ACR-300 desarrollado en RELAP."
+      },
+      {
+       "titulo": "Modelos detallados de los generadores de vapor",
+       "texto": "Modelos detallados de los generadores de vapor, aplicados al estudio de pérdida de refrigerante por rotura de la línea de vapor principal (MSLB)."
+      }
+     ],
+     "enlaces": []
+    },
+    {
+     "titulo": "Otros aportes en el sector nuclear",
+     "lugar": "Reactores de investigación y PWR",
+     "texto": "Estudios con CFD y códigos de sistema, en buena parte validados con datos experimentales y publicados en revistas internacionales, junto con grupos de Argentina y Brasil.",
+     "etiquetas": "VOF · CFD · Validación experimental · Acople 0D/3D",
+     "temas": [
+      {
+       "titulo": "Estudios de pressurized thermal shock (PTS) en vasijas de reactores PWR",
+       "texto": "Mezclado del agua fría inyectada en la vasija de un PWR, base para evaluar el choque térmico presurizado, validado con la facilidad ROCOM mediante CFD y TRACE5."
+      },
+      {
+       "titulo": "Estudios de la limitación de flujo a contracorriente (CCFL) en reactores PWR",
+       "texto": "Flujo a contracorriente en la pierna caliente de un PWR con modelos VOF-RANS y RELAP5, validados con experimentos aire-agua. Publicado en Nuclear Engineering and Design."
+      },
+      {
+       "titulo": "Análisis de seguridad en reactores de pileta abierta",
+       "texto": "Sistema de refrigeración de reactores de pileta abierta con un enfoque multidominio que acopla modelos de sistema y CFD. Publicado en Nuclear Engineering and Design."
+      },
+      {
+       "titulo": "Evaluación de la refrigeración de combustibles gastados en repositorios geológicos",
+       "texto": "Comportamiento térmico del combustible gastado en un repositorio geológico (canister, fundición de hierro, bentonita y roca), comparando ANSYS y OpenFOAM."
+      },
+      {
+       "titulo": "Estudio de sistemas rompesifones convencionales",
+       "texto": "Sistemas rompesifones de reactores de investigación tipo pileta abierta, simulados con CFD y validados con ensayos. Publicado en Journal of Nuclear Engineering and Radiation Science."
+      }
+     ],
+     "enlaces": []
+    }
+   ]
+  },
+  {
+   "id": "industria",
+   "titulo": "Otros aportes en la industria",
+   "texto": "Servicios tecnológicos y proyectos con empresas, donde la mecánica computacional ayuda a entender una falla, rediseñar un componente o mejorar un proceso productivo.",
+   "trabajos": [
+    {
+     "titulo": "Estudio del colapso de un tanque de combustible",
+     "lugar": "YPF",
+     "texto": "Cargas hidráulicas por el impacto del fluido tras la rotura catastrófica de un tanque de almacenamiento de crudo, mecanismo de falla de los muros de contención y propuestas de rediseño. Publicado en Journal of Loss Prevention in the Process Industries.",
+     "etiquetas": "VOF · Seguridad de procesos",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Estudio de una pileta de decapado",
+     "lugar": "Siderar · San Nicolás",
+     "texto": "Estudio fluidodinámico y térmico del proceso de decapado de chapa laminada en la planta de San Nicolás.",
+     "etiquetas": "CFD · Siderurgia",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Análisis de una nave avícola",
+     "lugar": "Agrofood S.A.",
+     "texto": "Simulación y mediciones de las condiciones ambientales en una nave de producción de huevos, para evitar la mortandad de aves en períodos de calor intenso y mejorar el control.",
+     "etiquetas": "Confort térmico · Mediciones · Control",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Transferencia de calor en el tope de un alto horno",
+     "lugar": "Ternium Argentina · San Nicolás",
+     "texto": "Simulación CFD de la transferencia de calor y la distribución de temperatura por la descarga de gases en el tope del Alto Horno N.º 2.",
+     "etiquetas": "CFD · Transferencia de calor · Siderurgia",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Desgaste en tubos de hidrocarburos",
+     "lugar": "YTEC",
+     "texto": "Estudio CFD del desgaste erosivo en tuberías de transporte de hidrocarburos.",
+     "etiquetas": "Erosión · Multifase",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Rediseño de un depósito de aceite de un auto de competición",
+     "lugar": "JAS Motorsport",
+     "texto": "Evaluación de las condiciones de trabajo de un tanque de aceite sometido a las aceleraciones de competición y propuesta de mejora con herramientas de mecánica computacional.",
+     "etiquetas": "VOF · Diseño",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Estudio de un secadero de madera",
+     "lugar": "Montevideo, Uruguay",
+     "texto": "Simulación y mediciones del secado en un secadero solar tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera. Publicado en Drying Technology.",
+     "etiquetas": "CHT fluido-sólido · Radiación solar · Mediciones",
+     "temas": [],
+     "enlaces": [
+      {
+       "texto": "Ponencia MECOM 2024 (PDF)",
+       "url": "media/ponencias/MECOM2024_Secadero.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viviendas",
+   "titulo": "Eficiencia energética en viviendas",
+   "texto": "Modelos de transferencia de calor y ventilación para evaluar el desempeño energético de viviendas, en línea con el etiquetado de eficiencia energética de viviendas.",
+   "trabajos": [
+    {
+     "titulo": "Simulación de transferencia de energía en viviendas",
+     "lugar": "",
+     "texto": "Modelos CFD de transferencia de calor y ventilación en una vivienda unifamiliar, y formación de docentes en el uso del software de etiquetado de viviendas.",
+     "etiquetas": "CFD · Ventilación · Etiquetado de viviendas",
+     "temas": [],
+     "enlaces": []
+    },
+    {
+     "titulo": "Modelos de carga solar en viviendas",
+     "lugar": "Vivienda Costera II · plan PROCREAR",
+     "texto": "Metodología en OpenFOAM para calcular la carga radiante sobre los muros exteriores de una vivienda a lo largo del día: radiación superficie a superficie con factores de forma, posición del sol según lugar, fecha y hora, e irradiancia directa y difusa de cielo despejado. Resuelve las sombras propias y las reflexiones múltiples de la geometría real. Se compararon enero y julio con orientaciones oeste y sur, y se obtuvo el flujo recibido y neto en cada superficie como base para condiciones de contorno del diseño térmico. Presentado en MECOM 2026.",
+     "etiquetas": "OpenFOAM · Radiación superficie a superficie · Posición solar",
+     "temas": [],
+     "enlaces": [
+      {
+       "texto": "Ponencia MECOM 2026 (PDF)",
+       "url": "media/ponencias/MECOM2026_Radiacion.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aire",
+   "titulo": "Calidad de aire",
+   "texto": "Modelos CFD de ventilación y dispersión de contaminantes en espacios cerrados y en la ciudad, para evaluar riesgos de transmisión aérea y la calidad del aire urbano.",
+   "trabajos": [
+    {
+     "titulo": "Ventilación y dispersión de aerosoles en colectivos y subte",
+     "lugar": "Santa Fe · CABA",
+     "texto": "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
+     "etiquetas": "CFD · HVAC · Transporte de contaminantes",
+     "temas": [],
+     "enlaces": [
+      {
+       "texto": "Ponencia MECOM 2024: deflectores en colectivos (PDF)",
+       "url": "media/ponencias/MECOM2024_Colectivo.pdf"
+      }
+     ]
+    },
+    {
+     "titulo": "Ventilación en plantas industriales",
+     "lugar": "Plantas CCU · Proactiva Ingeniería",
+     "texto": "Eficiencia de ventilación y concentración de CO₂ en salas de cervecería, y ventilación en zonas de compresores de amoníaco.",
+     "etiquetas": "CFD · Seguridad industrial",
+     "temas": [],
+     "enlaces": []
+    }
+   ]
+  }
+ ],
+ "ponencias": [
+  {
+   "id": "MECOM2026_Radiacion",
+   "anio": 2026,
+   "titulo": "Estudio de la transferencia de calor y efecto de la radiación exterior en una vivienda mediante mecánica de fluidos computacional",
+   "autores": "S. F. Corzo, J. Sarache, D. E. Ramajo",
+   "evento": "MECOM 2026"
+  },
+  {
+   "id": "MECOM2024_Colectivo",
+   "anio": 2024,
+   "titulo": "Design of a deflector to improve airflow inside urban buses using CFD",
+   "autores": "X. García, N. López, D. M. Godino, D. E. Ramajo, S. F. Corzo",
+   "evento": "MECOM 2024"
+  },
+  {
+   "id": "MECOM2024_Secadero",
+   "anio": 2024,
+   "titulo": "Estudio mediante CFD de un equipo de secado de madera por radiación solar",
+   "autores": "P. Galione Klot, S. F. Corzo",
+   "evento": "MECOM 2024"
+  }
+ ]
+}

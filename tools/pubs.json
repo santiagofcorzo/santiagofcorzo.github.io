@@ -1,0 +1,901 @@
+{
+ "journals": [
+  {
+   "y": 2026,
+   "t": "CFD modeling of reactive pollutant dispersion in urban street canyons: Effects of geometry, wind speed, radiation and atmospheric chemistry",
+   "a": [
+    "M. I. Mendoza",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.atmosenv.2026.122337",
+   "v": "Atmospheric Environment"
+  },
+  {
+   "y": 2026,
+   "t": "Loss of coolant accident in the pump suction line in CANDU-6 nuclear power plant: Effect of CCFL modelling and the break size",
+   "a": [
+    "S. F. Corzo",
+    "J. Sarache",
+    "R. Ugarte",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2026.113017",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2025,
+   "t": "Assessment of flow mixing in ROCOM reactor using TRACE5 and CFD",
+   "a": [
+    "J. P. Messiga",
+    "D. E. Ramajo",
+    "M. I. Troparevsky",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2024.111091",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2025,
+   "t": "Numerical analysis of counter-current flow limitation in a horizontal hot-leg with elbow using RELAP5 and VOF–RANS models",
+   "a": [
+    "J. S. Piña",
+    "S. F. Corzo",
+    "D. Godino",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2025.114416",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2025,
+   "t": "Numerical simulation of a solar wood dryer",
+   "a": [
+    "S. F. Corzo",
+    "J. Villemur",
+    "R. Pienika",
+    "P. A. Galione"
+   ],
+   "url": "https://doi.org/10.1080/07373937.2025.2554870",
+   "v": "Drying Technology"
+  },
+  {
+   "y": 2024,
+   "t": "Volume of Fluid simulation of air–water co-current and Counter-current flow with variable density turbulence formulation",
+   "a": [
+    "J. S. Piña",
+    "S. F. Corzo",
+    "D. Godino",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2024.113217",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2023,
+   "t": "Computational fluid dynamics simulation of airborne COVID transmission in urban bus with different HVAC configurations",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.1177/00375497221151168",
+   "v": "SIMULATION"
+  },
+  {
+   "y": 2023,
+   "t": "Loss of flow accident analysis in Atucha II nuclear power plant using RELAP5 model",
+   "a": [
+    "S. F. Corzo",
+    "R. Ugarte",
+    "D. M. Godino",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2022.112108",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2023,
+   "t": "Thermal hydraulic simulation of the steam generator under fast transient events",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2022.109471",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2023,
+   "t": "Thermal-hydraulic 0D/3D coupling in OpenFOAM: Validation and application in nuclear installations",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "A. J. Sarache Piña",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.net.2023.01.001",
+   "v": "Nuclear Engineering and Technology"
+  },
+  {
+   "y": 2022,
+   "t": "Air circulation study inside and outside of urban buses induced by the opening of windows",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1007/s11356-022-23369-y",
+   "v": "Environmental Science and Pollution Research"
+  },
+  {
+   "y": 2022,
+   "t": "Air injection in vertical water column: Experimental test and numerical simulation using volume of fluid and two-fluid methods",
+   "a": [
+    "J. S. Piña",
+    "D. Godino",
+    "S. F. Corzo",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.ces.2022.117665",
+   "v": "Chemical Engineering Science"
+  },
+  {
+   "y": 2022,
+   "t": "Airborne Transmission Risk in Urban Buses: A Computational Fluid Dynamics Study",
+   "a": [
+    "D. E. Ramajo",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.4209/aaqr.210334",
+   "v": "Aerosol and Air Quality Research"
+  },
+  {
+   "y": 2022,
+   "t": "CFD simulation of conjugated heat transfer with full boiling in OpenFOAM®",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.applthermaleng.2022.118627",
+   "v": "Applied Thermal Engineering"
+  },
+  {
+   "y": 2022,
+   "t": "Study of ventilation and virus propagation in an urban bus induced by the HVAC and by opening of windows",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo",
+    "S. R. Idelsohn"
+   ],
+   "url": "https://doi.org/10.1016/j.cma.2022.115387",
+   "v": "Computer Methods in Applied Mechanics and Engineering"
+  },
+  {
+   "y": 2021,
+   "t": "High-temperature creep deformation evaluation in CANDU pressure tubes under a station black-out",
+   "a": [
+    "S. F. Corzo",
+    "A. I. Lazarte",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2021.111370",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2020,
+   "t": "Numerical Simulation of Siphon Breaker Systems for Open-Type Research Reactors",
+   "a": [
+    "D. E. Ramajo",
+    "S. F. Corzo",
+    "N. M. Nigro"
+   ],
+   "url": "https://doi.org/10.1115/1.4045121",
+   "v": "Journal of Nuclear Engineering and Radiation Science"
+  },
+  {
+   "y": 2020,
+   "t": "Numerical simulation of high-temperature creep deformation in Zr-2.5%Nb pressure tubes of CANDU reactors",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.ijpvp.2019.104029",
+   "v": "International Journal of Pressure Vessels and Piping"
+  },
+  {
+   "y": 2020,
+   "t": "Numerical simulation of the open-pool reactor coolant system using a multi-domain approach",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "A. L. Costa",
+    "P. A. Reis",
+    "C. Pereira",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2020.110739",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2020,
+   "t": "Two-phase modeling of water-air flow of dispersed and segregated flows",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2020.107766",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2018,
+   "t": "CFD simulation of the pre-heater of a nuclear facility steam generator using a thermal coupled model",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2018.05.021",
+   "v": "Nuclear Engineering and Design"
+  },
+  {
+   "y": 2018,
+   "t": "Numerical investigation of bund overtopping under storage tank failure events",
+   "a": [
+    "D. E. Ramajo",
+    "S. F. Corzo",
+    "S. M. Damian",
+    "J. M. Gimenez",
+    "N. M. Nigro"
+   ],
+   "url": "https://doi.org/10.1016/j.jlp.2018.01.006",
+   "v": "Journal of Loss Prevention in the Process Industries"
+  },
+  {
+   "y": 2018,
+   "t": "Transient Numerical Assessment of Race Car Dry-Sump Oil Under Extreme Maneuvers",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo",
+    "N. M. Nigro"
+   ],
+   "url": "https://doi.org/10.15282/ijame.15.3.2018.18.0433",
+   "v": "International Journal of Automotive and Mechanical Engineering"
+  },
+  {
+   "y": 2017,
+   "t": "High-Rayleigh heat transfer flow",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo",
+    "N. M. Nigro"
+   ],
+   "url": "https://doi.org/10.1108/hff-05-2016-0176",
+   "v": "International Journal of Numerical Methods for Heat & Fluid Flow"
+  },
+  {
+   "y": 2017,
+   "t": "Thermal hydraulics simulation of the RD-14M steam generator facility",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2017.03.028",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2016,
+   "t": "CFD model of a moderator tank for a pressure vessel PHWR nuclear power plant",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo",
+    "N. M. Nigro"
+   ],
+   "url": "https://doi.org/10.1016/j.applthermaleng.2016.07.034",
+   "v": "Applied Thermal Engineering"
+  },
+  {
+   "y": 2015,
+   "t": "1/3D modeling of the core coolant circuit of a PHWR nuclear power plant",
+   "a": [
+    "S. F. Corzo",
+    "D. Ramajo",
+    "N. Nigro"
+   ],
+   "url": "https://doi.org/10.1016/j.anucene.2014.12.035",
+   "v": "Annals of Nuclear Energy"
+  },
+  {
+   "y": 2013,
+   "t": "3D modeling of the primary circuit in the reactor pressure vessel of a PHWR",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo",
+    "N. Schiliuk",
+    "N. Nigro"
+   ],
+   "url": "https://doi.org/10.1016/j.nucengdes.2013.06.031",
+   "v": "Nuclear Engineering and Design"
+  }
+ ],
+ "congresos": [
+  {
+   "y": 2025,
+   "t": "Análisis de Sistemas Rompesifón para Reactores Nucleares Mediante Códigos RELAP y Simulaciones CFD",
+   "a": [
+    "D. M. Godino",
+    "A. Dalinger",
+    "N. R. Moya",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/rmc.v2.ocsid8443",
+   "v": "Resúmenes de Mecánica Computacional · MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Estudio de la Transferencia de Calor y Ventilación en una Vivienda Unifamiliar Mediante Mecánica de Fluidos Computacional",
+   "a": [
+    "D. E. Ramajo",
+    "D. M. Godino",
+    "M. Mendoza",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v42.ocsid8416",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Film de Condensación a Alta Presión en Paquetes de Tubos Alineados",
+   "a": [
+    "S. F. Corzo",
+    "E. Gimenez",
+    "D. M. Godino",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/rmc.v2.ocsid8342",
+   "v": "Resúmenes de Mecánica Computacional · MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Modelado de la Saponificación de un Éster en un Reactor Tipo Batch Utilizando OpenFOAM",
+   "a": [
+    "M. I. Mendoza",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v41i13.68",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Simulación Computacional de la Prueba 1.1 del Proyecto PKL-2 en la Facilidad Rocom Mediante el Código de Sistemas TRACE",
+   "a": [
+    "J. P. Messiga",
+    "D. E. Ramajo",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v42.ocsid8283",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Simulación Numérica Mediante VOF-RANS del Flujo a Contra Corriente Limitado (FCCL) del Experimento de COLLIDER",
+   "a": [
+    "A. J. Sarache Piña",
+    "S. F. Corzo",
+    "D. Godino",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v41i18.97",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Simulación por CFD de la Pérdida de Carga en Canales con Cambio Abrupto de Área: Comparación con Correlaciones de la Literatura",
+   "a": [
+    "A. Kourani",
+    "D. Godino",
+    "S. F. Corzo",
+    "N. Giménez",
+    "E. Giménez",
+    "D. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v41i6.34",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2025,
+   "t": "Simulación por CFD del Transporte y Transformación Química de Contaminantes en Entornos Urbanos",
+   "a": [
+    "M. I. Mendoza",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/mc.v42.ocsid8264",
+   "v": "Mecánica Computacional · ENIEF/MECOM"
+  },
+  {
+   "y": 2024,
+   "t": "Análisis Fluido-Dinámico del Mezclado en Vasijas de Reactores Nucleares mediante CFD",
+   "a": [
+    "S. F. Corzo",
+    "J. P. Messiga",
+    "D. E. Ramajo",
+    "D. M. Godino"
+   ],
+   "url": "https://doi.org/10.70567/rmc.v1i17.213",
+   "v": "Resúmenes de Mecánica Computacional · MECOM"
+  },
+  {
+   "y": 2024,
+   "t": "Design of a Deflector to Improve Airflow Inside Urban Buses Using CFD",
+   "a": [
+    "X. García",
+    "N. López",
+    "D. M. Godino",
+    "D. E. Ramajo",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.70567/rmc.v1i18.218",
+   "v": "Resúmenes de Mecánica Computacional · MECOM"
+  },
+  {
+   "y": 2024,
+   "t": "Estudio de la Refrigeración del Reflector de Reactor SMR mediante Transferencia de Calor Conjugada",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "E. Gimenez",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.70567/rmc.v1i17.215",
+   "v": "Resúmenes de Mecánica Computacional · MECOM"
+  },
+  {
+   "y": 2023,
+   "t": "Avances en Simulación CFD de Flashing para Análisis de Seguridad Nuclear con OpenFOAM",
+   "a": [
+    "D. M. Godino",
+    "D. E. Ramajo",
+    "S. F. Corzo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6691",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XL"
+  },
+  {
+   "y": 2023,
+   "t": "Computational Modelling of Accident Conditions in Nuclear Reactors with System Codes and 3D Components Using TRACE5",
+   "a": [
+    "J. P. Messiga",
+    "D. E. Ramajo",
+    "M. I. Troparevsky",
+    "S. F. Corzo"
+   ],
+   "url": "https://doi.org/10.18687/laccei2023.1.1.1568",
+   "v": "Proceedings of the 21th LACCEI International Multi-Conference for Engineering, Education and Technology (LACCEI 2023): “Leadership in Education and Innovation in Engineering in the Framework of Global Transformations: Integration and Alliances for Integral Development”"
+  },
+  {
+   "y": 2023,
+   "t": "Simulación Computacional de la Facilidad ROCOM Mediante el Código de Sistemas TRACE5",
+   "a": [
+    "J. P. Messiga",
+    "S. F. Corzo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6687",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XL"
+  },
+  {
+   "y": 2023,
+   "t": "Simulación termo-hidráulica del generador de vapor RD-14M bajo eventos transitorios rápidos",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://doi.org/10.29327/vi_sencir.548058",
+   "v": "VI Semana Nacional de Engenharia Nuclear e da Energia e Ciências das Radiações (SENCIR)"
+  },
+  {
+   "y": 2022,
+   "t": "Análisis Numérico de Transferencia de Calor por Convección Natural y Radiación en el Vacío y en Medios Participativos",
+   "a": [
+    "A. J. S. Piña",
+    "D. Godino",
+    "S. F. Corzo",
+    "D. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6371",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIX"
+  },
+  {
+   "y": 2022,
+   "t": "Desarrollo de un Modelo Computacional de la Central Atucha II para la Evaluación de Accidentes Operacionales",
+   "a": [
+    "S. F. Corzo",
+    "R. Ugarte",
+    "D. Godino",
+    "D. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6468",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIX"
+  },
+  {
+   "y": 2022,
+   "t": "Estudio CFD de las Condiciones Ambientales Internas de una Nave Avícola",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "C. Fornasero",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6481",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIX"
+  },
+  {
+   "y": 2022,
+   "t": "Simulación de Flujo Aire-Agua a Contra Corriente (CCFL) con Dinámica de Fluidos Computacional",
+   "a": [
+    "A. J. S. Piña",
+    "D. Godino",
+    "S. F. Corzo",
+    "D. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6370",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIX"
+  },
+  {
+   "y": 2022,
+   "t": "Ventilación y Propagación de Virus en Colectivos Urbanos",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo",
+    "S. R. Idelsohn"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6369",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIX"
+  },
+  {
+   "y": 2021,
+   "t": "Air Injection in Vertical Water Column. Simulation with Volume of Fluid (VOF) and Eulerian Two-Fluid Methods",
+   "a": [
+    "A. J. S. Piña",
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6188",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2021,
+   "t": "Análisis del Creep Térmico en Tubos de Presión de una Central CANDU6 bajo Condiciones de SBO",
+   "a": [
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6110",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2021,
+   "t": "Diseño, Simulación y Ensayo de un Sistema de Aspiración Interior en Colectivos Urbanos",
+   "a": [
+    "D. E. Ramajo",
+    "S. F. Corzo",
+    "D. Godino",
+    "J. S. Piña"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6123",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2021,
+   "t": "Evaluación del Accidente de Pérdida del Suministro Eléctrico Principal en la Máquina de Carga de la Central Atucha II",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "R. Ugarte",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6109",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2021,
+   "t": "Implementación y Validación de Transferencia de Calor Conjugada entre Dominios Fluidos y Sólidos con Evaporación",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6181",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2021,
+   "t": "Simulación CFD del Generador de Vapor RD-14M Utilizando un Modelo de Acoplamiento Térmico con Evaporación",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/6112",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVIII"
+  },
+  {
+   "y": 2019,
+   "t": "Análisis Térmico de Repositorio de Combustible Nuclear Gastado Utilizando ANSYS y OPENFOAM(C)",
+   "a": [
+    "R. A. Jonusan",
+    "D. M. Godino",
+    "S. F. Corzo",
+    "D. E. Ramajo",
+    "A. L. Costa",
+    "C. Pereira"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5812",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVII"
+  },
+  {
+   "y": 2019,
+   "t": "Deformación por “Creep” en Tubos de Presión de Centrales CANDU bajo una Condición Accidental de “Black-Out”",
+   "a": [
+    "S. F. Corzo",
+    "A. Lazarte",
+    "R. Ugarte",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5826",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVII"
+  },
+  {
+   "y": 2019,
+   "t": "Simulación CFD de Sistemas Líquido-Gas en Régimen Disperso y Estratificado",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5920",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVII"
+  },
+  {
+   "y": 2019,
+   "t": "Simulación Termo-Hidráulica del Circuito Primario de un Reactor de Pileta Abierta Utilizando una Aproximación Multi-Dimensional",
+   "a": [
+    "S. F. Corzo",
+    "A. J. S. Piña",
+    "D. Godino",
+    "A. L. Costa",
+    "C. Pereira",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5823",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVII"
+  },
+  {
+   "y": 2018,
+   "t": "Accidente de Pérdida de Refrigerante por Rotura de Colector de Entrada con Indisponibilidad del Sistema de Inyección de Emergencia del Núcleo en la Central Nuclear Embalse",
+   "a": [
+    "R. Ugarte",
+    "A. I. Lazarte",
+    "S. F. Corzo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5538",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVI"
+  },
+  {
+   "y": 2018,
+   "t": "Simulación Computacional Termo-Hidráulica del Reactor Nuclear TRIGA Mark I - IPR-R1",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "P. A. L. Reis",
+    "A. L. Costa",
+    "C. Pereira",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5534",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXVI"
+  },
+  {
+   "y": 2017,
+   "t": "Modelo de la Central Nuclear Embalse con Relap5: Accidente de Pérdida de Refrigerante en la Tubería de Aspiración de una de sus Bombas",
+   "a": [
+    "S. F. Corzo",
+    "A. I. Lazarte",
+    "M. V. Guala"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5393",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXV"
+  },
+  {
+   "y": 2017,
+   "t": "Numerical Simulation of Siphon Breaker of an Open-Pool Type Research Reactor",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo",
+    "P. Alberto",
+    "C. Mocciaro",
+    "M. Saez",
+    "N. M. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5398",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXV"
+  },
+  {
+   "y": 2017,
+   "t": "Simulación Computacional de Flujos Multifásicos Utilizando el Modelo Euleriano en Problemas Dominados por la Boyancia de la Fase Dispersa",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5321",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXV"
+  },
+  {
+   "y": 2017,
+   "t": "Simulación Computacional de Problemas de Convección Natural en Sistemas Líquidos",
+   "a": [
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5462",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXV"
+  },
+  {
+   "y": 2017,
+   "t": "Transient Numerical Assessment of Race Car Dry-Sump Oil under Different Maneuvers",
+   "a": [
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "J. M. Risso",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5258",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXV"
+  },
+  {
+   "y": 2016,
+   "t": "CFD Simulation of the RD-14M Steam Generator Using Two-Fluid Model",
+   "a": [
+    "S. F. Corzo",
+    "D. M. Godino",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5085",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIV"
+  },
+  {
+   "y": 2016,
+   "t": "Numerical Investigation of Bond Overtopping Under Storage Tank Failure Events",
+   "a": [
+    "D. E. Ramajo",
+    "S. F. Corzo",
+    "J. M. Giménez",
+    "S. M. Damián",
+    "N. M. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5224",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIV"
+  },
+  {
+   "y": 2016,
+   "t": "Simulación Mediante CFD del Precalentador del Generador de Vapor de la Facilidad Nuclear RR-14M Utilizando un Modelo Acoplado Térmicamente",
+   "a": [
+    "D. M. Godino",
+    "S. F. Corzo",
+    "N. M. Nigro",
+    "D. E. Ramajo"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/5225",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIV"
+  },
+  {
+   "y": 2014,
+   "t": "CFD Modeling of the Moderator Tank of a PHWR Nuclear Power Plant",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo",
+    "N. Schiliuk",
+    "A. Lazarte",
+    "N. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/4886",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIII"
+  },
+  {
+   "y": 2014,
+   "t": "Multiphase Modeling of the Core Coolant Circuit of a PHWR",
+   "a": [
+    "S. F. Corzo",
+    "D. Ramajo",
+    "N. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/4889",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXIII"
+  },
+  {
+   "y": 2013,
+   "t": "1/3D Modeling of the Core of a PHWR Nuclear Power Plant",
+   "a": [
+    "S. F. Corzo",
+    "D. Ramajo",
+    "N. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/4495",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXII"
+  },
+  {
+   "y": 2012,
+   "t": "Numerical Simulation of Bubbly Two-Phase Flow Using Eulerian-Eulerian Model",
+   "a": [
+    "S. F. Corzo",
+    "S. M. Damián",
+    "D. Ramajo",
+    "N. M. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/4053",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXXI"
+  },
+  {
+   "y": 2011,
+   "t": "A Pressrised Heavy Water Reactor (PHWR) Coolant Channel Simulation of the Atucha II Nuclear Power Plant",
+   "a": [
+    "S. F. Corzo",
+    "D. Ramajo",
+    "S. á. M. Dami",
+    "N. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/3759",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXX"
+  },
+  {
+   "y": 2011,
+   "t": "Computational Fluid Dynamics Simulation of the Atucha II Nuclear Power Plant Reactor",
+   "a": [
+    "D. Ramajo",
+    "S. F. Corzo",
+    "S. M. Damián",
+    "N. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/3772",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXX"
+  },
+  {
+   "y": 2011,
+   "t": "Numerical Simulation of Natural Convection Phenomena",
+   "a": [
+    "S. F. Corzo",
+    "S. M. Damián",
+    "D. Ramajo",
+    "N. M. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/3760",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXX"
+  },
+  {
+   "y": 2009,
+   "t": "Sistemas Multicuerpos en Dinámica Vehicular",
+   "a": [
+    "G. Filippini",
+    "S. F. Corzo",
+    "N. M. Nigro"
+   ],
+   "url": "https://cimec.org.ar/ojs/index.php/mc/article/view/2956",
+   "v": "Mecánica Computacional · ENIEF/MECOM, vol. XXVIII"
+  }
+ ]
+}

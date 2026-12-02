@@ -68,6 +68,8 @@ def li(r):
             '<span class="pa">%s</span><span class="pv">%s</span></div></li>') % (r['y'], E(r['url']), E(r['t']), fmt_authors(r['a']), E(r['v']))
 for L in (jour, conf):
     L.sort(key=lambda r: (-r['y'], r['t']))
+# datos para otros usos (CV): mismas listas en JSON
+json.dump(dict(journals=jour, congresos=conf), open(SP + '/pubs.json', 'w'), ensure_ascii=False, indent=1)
 open(SP + '/pubs_j.html', 'w').write('\n'.join(li(r) for r in jour))
 open(SP + '/pubs_c.html', 'w').write('\n'.join(li(r) for r in conf))
 print(len(jour), 'journals', len(conf), 'congresos')

@@ -15,7 +15,9 @@ Esta carpeta es el **único lugar de trabajo de la web**: todo lo que se use par
 | `tools/build_page.py` | Contenido de trabajos (`SECCIONES`) + arma `index.html` | sí |
 | `tools/build_pubs.py` | Publicaciones (`cr_f.json` Crossref, `amca_y.json` OJS AMCA) → `pubs_j.html` / `pubs_c.html` | sí |
 | `tools/build_heroes.py` | Imágenes grandes de los 4 títulos principales (páginas del A4 en `fuentes/fotos/_de_figma/<pág>/00_*.png`) → `media/secciones/<id>.webp` en grises | sí |
-| `fuentes/textos/` | `Temas` (títulos y subtítulos, fuente de verdad) y `CurriculumVitae.pdf` (detalle; datos personales) | no |
+| `fuentes/textos/` | `Temas` (títulos y subtítulos, fuente de verdad), `CurriculumVitae.pdf` (SIGEVA) y `CVa-SCORZO_2026.pdf` (último CV del usuario); ambos con datos personales | no |
+| `tools/pubs.json`, `tools/web.json` | **Generados** por `build_pubs.py` / `build_page.py`: publicaciones, trabajos y ponencias en JSON para el CV | sí |
+| `fuentes/cv/` | CV privado (repo git propio, solo local): `datos.yaml` + `plantilla.tex` + `build_cv.py` → `CV_Corzo.pdf` con Tectonic (`~/.local/bin/tectonic`). Ver su README | no |
 | `tools/build_temas_img.py` | Figuras de cada tema → `media/temas/<trabajo>/<tema>_<k>.webp` | sí |
 | `tools/render_boiling.py` | `pvpython` → cuadros 1920×1080 en grises del caso de film boiling (video de portada) | sí |
 | `media/` | Lo que se publica: `hero.*`, `site/` (logos, foto, portada), `proyectos/<slot>_<n>.webp` | sí |
@@ -56,6 +58,8 @@ Videos en temas: `media/videos/<trabajo>/<tema>_<k>.mp4` + cuadro fijo `<tema>_<
 - Videos de tanque y secadero (publicado 2026-12-01): de los GIF de `fuentes/videos/gif/` (mp4 a 10 fps, ~5 MB en total contra 54 MB de GIF). Tanque YPF (`media/videos/tanque/0..5`): por escenario, presión y velocidad (pressure1/tanque1, pressure2/tanque3, pressure4/tanque2). Secadero (`media/videos/secadero/0..1`): Madera (secadero + curva de temperatura) y Madera1 (corte del secadero solar).
 
 - Más videos y ponencias (publicado 2026-12-01). Videos de `fuentes/videos/avi/mp4/<carpeta>` (el usuario los ordenó por trabajo): Aceite → `media/videos/aceite/0..19` (orden: Case1rig_v2, Case2lef_v2..v4, Case3acc_v2, Case4decc_v2, Case5_1..5_4, Case5_3_vs_5_1, Case5_4_vs_5_3, anim_decc1, anim_der1..3, anim_izq0, 1, 3, 4; se sacaron anim_decc2 y anim_izq2 por repetidos); el 2026-12-02 el usuario borró 1, 5–8, 10–14, 16 y 17: quedan 0, 2, 3, 4, 9, 15, 18, 19 (lista fija en `build_page.py`); Decapado (animation_x3) → `media/videos/decapado/0`; creepTermicoCANDU (TempPT_x3) → tema 2 de CANDU (`media/videos/candu/2_0`); TRIGA (LOCA, anim1, anim2) → tema 3 de otros_nuclear, pileta abierta (`media/videos/otros_nuclear/3_0..2`). Ponencias MECOM 2024 (colectivo y secadero; originales en `fuentes/ponencias/`), enlazadas también desde sus trabajos.
+
+- CV (2026-12-02): `fuentes/cv/` arma `CV_Corzo.pdf` (`make` ahí: regenera los JSON de la web y compila). Estética de la web (portada negra, Figtree Bold Italic, #1d2939/#30374f). Artículos, congresos, líneas de trabajo y ponencias salen de la web; lo demás de `datos.yaml` (unión de `CVa-SCORZO_2026.pdf` + SIGEVA). Lo que el CV tiene y la web no: `journals_extra` (1) y `congresos_extra` (~26); si se suman a la web, `build_cv.py` avisa. **Privado: nunca al repo público.**
 
 ## Pendientes
 

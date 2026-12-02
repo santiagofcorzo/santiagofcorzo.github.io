@@ -225,4 +225,10 @@ nj, nc = pj.count('<li'), pc.count('<li')
 t = open(os.path.join(REPO, 'tools', 'index_tpl.html')).read()
 t = t.replace('@@PROYECTOS@@', '\n'.join(out)).replace('@@PJ@@', pj).replace('@@PC@@', pc).replace('@@NJ@@', str(nj)).replace('@@NC@@', str(nc)).replace('@@PON@@', '\n'.join(pon)).replace('@@NP@@', str(len(pon)))
 open(os.path.join(REPO, 'index.html'), 'w').write(t)
+# datos para otros usos (CV): trabajos y ponencias en JSON
+json.dump(dict(secciones=[dict(id=sid, titulo=stit, texto=sdesc, trabajos=[dict(titulo=w[0], lugar=w[1], texto=w[2], etiquetas=w[3],
+                temas=[dict(titulo=tt, texto=dd) for tt, dd, _ in w[4]], enlaces=[dict(texto=a, url=b) for a, b in (w[6] if len(w) > 6 else [])])
+                for w in trabajos]) for sid, stit, sdesc, pos, trabajos in SECCIONES],
+               ponencias=[dict(id=a, anio=b, titulo=c, autores=d, evento=e) for a, b, c, d, e in PONENCIAS]),
+          open(os.path.join(HERE, 'web.json'), 'w'), ensure_ascii=False, indent=1)
 print('ok', nj, nc)
