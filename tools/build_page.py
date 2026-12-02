@@ -116,7 +116,7 @@ SECCIONES = [
     "Erosión · Multifase", [], im('10_decapado_alto_horno_4', '12_desgaste_tubos_2')),
    ("Rediseño de un depósito de aceite de un auto de competición", "JAS Motorsport",
     "Evaluación de las condiciones de trabajo de un tanque de aceite sometido a las aceleraciones de competición y propuesta de mejora con herramientas de mecánica computacional.",
-    "VOF · Diseño", [], ['media/videos/aceite/%d.mp4' % i for i in range(20)] + im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
+    "VOF · Diseño", [], ['media/videos/aceite/%d.mp4' % i for i in (0, 2, 3, 4, 9, 15, 18, 19)] + im('12_desgaste_tubos_0', '12_desgaste_tubos_1')),
    ("Estudio de un secadero de madera", "Montevideo, Uruguay",
     "Simulación y mediciones del secado en un secadero solar tipo Oxford: flujo de aire, temperatura y transporte de humedad, para lograr un secado más uniforme y reducir defectos en la madera. Publicado en Drying Technology.",
     "CHT fluido-sólido · Radiación solar · Mediciones", [],
