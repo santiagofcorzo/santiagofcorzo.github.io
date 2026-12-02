@@ -111,7 +111,7 @@
     },
     {
      "titulo": "Otros aportes en el sector nuclear",
-     "lugar": "Reactores de investigación y PWR",
+     "lugar": "Reactores de investigación, PWR y BWR",
      "texto": "Estudios con CFD y códigos de sistema, en buena parte validados con datos experimentales y publicados en revistas internacionales, junto con grupos de Argentina y Brasil.",
      "etiquetas": "VOF · CFD · Validación experimental · Acople 0D/3D",
      "temas": [
@@ -134,9 +134,18 @@
       {
        "titulo": "Estudio de sistemas rompesifones convencionales",
        "texto": "Sistemas rompesifones de reactores de investigación tipo pileta abierta, simulados con CFD y validados con ensayos. Publicado en Journal of Nuclear Engineering and Radiation Science."
+      },
+      {
+       "titulo": "Capacidad de las piletas supresoras de presión",
+       "texto": "Mezcla y estratificación térmica en la pileta supresora de un reactor BWR al condensar vapor, simulada en OpenFOAM y validada con un experimento a escala 1/20 de Fukushima Daiichi Unidad 3. La condensación se representa con fuentes de calor y de energía turbulenta, sin resolver el vapor, y se propone una correlación para la agitación en función del caudal. Presentado en MECOM 2026."
       }
      ],
-     "enlaces": []
+     "enlaces": [
+      {
+       "texto": "Ponencia MECOM 2026: piletas supresoras (PDF)",
+       "url": "media/ponencias/MECOM2026_Supresora.pdf"
+      }
+     ]
     }
    ]
   },
@@ -291,6 +300,13 @@
   }
  ],
  "ponencias": [
+  {
+   "id": "MECOM2026_Supresora",
+   "anio": 2026,
+   "titulo": "Estratificación térmica en la piscina de supresión de presión de un reactor nuclear: simulación CFD de un experimento a escala 1/20 de Fukushima Daiichi Unidad 3",
+   "autores": "J. Sarache Piña, S. F. Corzo, D. E. Ramajo",
+   "evento": "MECOM 2026"
+  },
   {
    "id": "MECOM2026_Urbano",
    "anio": 2026,

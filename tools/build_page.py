@@ -11,6 +11,8 @@ def T(work, temas):
         k = lambda f: int(f.rsplit('_', 1)[1].split('.')[0])
         vs = sorted(glob.glob(os.path.join(REPO, 'media', 'videos', work, '%d_*.mp4' % i)), key=k)
         fs = sorted(glob.glob(os.path.join(REPO, 'media', 'temas', work, '%d_*.webp' % i)), key=k)
+        # figuras agregadas a mano (build_temas_img.py borra media/temas, esta carpeta no)
+        fs += sorted(glob.glob(os.path.join(REPO, 'media', 'temas_extra', work, '%d_*.webp' % i)), key=k)
         res.append((tt, dd, [os.path.relpath(f, REPO) for f in vs + fs]))
     return res
 
@@ -78,7 +80,7 @@ SECCIONES = [
      ("Modelos detallados de los generadores de vapor",
       "Modelos detallados de los generadores de vapor, aplicados al estudio de pérdida de refrigerante por rotura de la línea de vapor principal (MSLB)."),
     ])),
-   ("Otros aportes en el sector nuclear", "Reactores de investigación y PWR",
+   ("Otros aportes en el sector nuclear", "Reactores de investigación, PWR y BWR",
     "Estudios con CFD y códigos de sistema, en buena parte validados con datos experimentales y publicados en revistas internacionales, junto con grupos de Argentina y Brasil.",
     "VOF · CFD · Validación experimental · Acople 0D/3D",
     T('otros_nuclear', [
@@ -92,7 +94,9 @@ SECCIONES = [
       "Comportamiento térmico del combustible gastado en un repositorio geológico (canister, fundición de hierro, bentonita y roca), comparando ANSYS y OpenFOAM."),
      ("Estudio de sistemas rompesifones convencionales",
       "Sistemas rompesifones de reactores de investigación tipo pileta abierta, simulados con CFD y validados con ensayos. Publicado en Journal of Nuclear Engineering and Radiation Science."),
-    ])),
+     ("Capacidad de las piletas supresoras de presión",
+      "Mezcla y estratificación térmica en la pileta supresora de un reactor BWR al condensar vapor, simulada en OpenFOAM y validada con un experimento a escala 1/20 de Fukushima Daiichi Unidad 3. La condensación se representa con fuentes de calor y de energía turbulenta, sin resolver el vapor, y se propone una correlación para la agitación en función del caudal. Presentado en MECOM 2026."),
+    ]), [], [("Ponencia MECOM 2026: piletas supresoras (PDF)", "media/ponencias/MECOM2026_Supresora.pdf")]),
   ]),
  ("industria", "Otros aportes en la industria",
   "Servicios tecnológicos y proyectos con empresas, donde la mecánica computacional ayuda a entender una falla, rediseñar un componente o mejorar un proceso productivo.",
@@ -142,7 +146,7 @@ SECCIONES = [
   ]),
  ("aire", "Calidad de aire",
   "Modelos CFD de ventilación y dispersión de contaminantes en espacios cerrados y en la ciudad, para evaluar riesgos de transmisión aérea y la calidad del aire urbano.",
-  "72% 0%",
+  "72% 50%",
   [
    ("Ventilación y dispersión de aerosoles en colectivos y subte", "Santa Fe · CABA",
     "Modelo CFD de los patrones de ventilación dentro de colectivos urbanos y vagones de subte, con distintas configuraciones de HVAC y apertura de ventanas, para evaluar el riesgo de transmisión aérea y optimizar la ventilación.",
@@ -215,6 +219,9 @@ out.append('  </section>')
 
 # Ponencias (diapositivas): id = nombre de media/ponencias/<id>.pdf; láminas con tools/build_ponencias.py
 PONENCIAS = [
+ ("MECOM2026_Supresora", 2026,
+  "Estratificación térmica en la piscina de supresión de presión de un reactor nuclear: simulación CFD de un experimento a escala 1/20 de Fukushima Daiichi Unidad 3",
+  "J. Sarache Piña, S. F. Corzo, D. E. Ramajo", "MECOM 2026"),
  ("MECOM2026_Urbano", 2026,
   "Simulación CFD de la dispersión de contaminantes gaseosos y particulados en geometrías urbanas",
   "M. I. Mendoza, S. F. Corzo, D. E. Ramajo", "MECOM 2026"),
